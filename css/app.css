@@ -179,6 +179,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;

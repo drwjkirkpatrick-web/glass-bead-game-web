@@ -39,7 +39,7 @@ Beads are flat LCARS discs coloured by discipline, brackets mark the active bead
 4. **Perform the transformation.** The engine ranks the pathway's fifteen isomorphisms against your words, shows the best three, and opens the six-stage pipeline for the one you choose. Keep revising until the correspondence rings true.
 5. **Commit the bead.** The resonance sentence is generated for you; edit it if you like. The move is scored, the bead takes its place on the wheel, and the thread continues — or branch from any earlier bead by clicking it.
 
-The **Ladder** at the foot of the left panel shows where you stand and what the next rank requires. The **Codex** holds every pathway and all 285 isomorphisms — searchable; one click sends a pathway to your desk. Shortcuts: `/` opens the Codex, `?` opens the guide, `Esc` closes a dialog.
+The **Ladder** at the foot of the left panel shows where you stand and what the next rank requires. The **Codex** holds every pathway and all 285 isomorphisms — searchable; one click sends a pathway to your desk. Shortcuts: `/` opens the Codex, `?` opens the guide, `Esc` closes a dialog. The **Deck** button opens `cards.html` — all 285 transformations as playing cards (see below).
 
 ### Scoring (per move, 1–10)
 
@@ -75,6 +75,17 @@ The whole game wears the **LCARS** idiom (Star Trek TNG, after Michael Okuda): a
 - **THE THEME BUTTON.** The **THEME** pill in the title bar (or the **T** key) cycles all sixteen palettes live. The board, the nine discipline colours, the pipeline, the Codex and the modals all shift together; your pick is remembered in local storage alongside the game.
 - Each discipline takes one LCARS semantic colour (`frame`, `primary`, `secondary`, `nav`, `data`…) so the Move Desk's destination grid, the board anchors and the thread badges always agree.
 - Font: **Antonio** (variable, self-hosted, SIL OFL) — the standard LCARS face.
+
+---
+
+## The Deck — 285 playing cards
+
+**`cards.html`** turns every transformation into a playing card — one card per isomorphism, 19 themes × 15 cards.
+
+- **Each of the 19 transformation themes owns one LCARS 2027 colour.** Every pathway is bound to a named palette from `css/lcars-2027.css` — *Luminous Blue* (Mathematica ↔ Musica), *Dusk Indigo*, *Riso Fluorescent*, *Champagne Warm*, *Digital Earth*, *Mineral Greige*, *Bio Teal*, *Eclipse Neon*, *Matcha Clay*, *Clay Terracotta*, *Butter Cherry*, *Deep Teal*, *Pop Pink*, *Olive Botanical*, *Heat Map*, *Energy Orange*, plus three second-role colours for Coda ↔ Natura, Coda ↔ Historia and Coda ↔ Medicina. The card's top bar, icon block, rank, rule edge, confidence meter and rotated corner index all use that one hex; each section header names the palette (`BIO TEAL · #3BDCA7`).
+- **Card anatomy:** LCARS top bar (theme + discipline glyphs + card number), a confidence meter, the related **motif icon in the upper left** (26 hand-drawn SVG glyphs — cycle, recursion, mirror, wave, spiral, infinity, tree, network, lattice, balance, hourglass, clock, key, code, pulse, leaf, cube, orbit, scatter, layers, book, eye, dice, arrow, spark, lens — picked by scoring title, side labels and the formal rule), the isomorphism's title, both sides (`A`/`B` with domain, Latin name and definition), the formal rule, confidence, the catalogue id, and an inverted playing-card index in the bottom-right corner. The same icon is watermarked behind the text.
+- **Legend:** nineteen theme chips filter the deck; the search box matches title, rule, definitions, id and theme; **Print** lays the cards out three-up on A4 (colours preserved).
+- Reach it from **Deck** in the game's title bar, or directly at `/cards.html`; deep links like `cards.html#card-cyclic_group__circle_of_fifths` jump to one card.
 
 ---
 
@@ -132,13 +143,16 @@ Covers catalog integrity (19 × 15), unique ids, reachability of all domain pair
 
 ```
 index.html                 one page — header, board, move desk, modals
+cards.html                 The Deck — 285 transformation cards
 css/app.css                LCARS interface — frame, panels, board, pipeline, modals
+css/cards.css              playing-card styles for The Deck
 css/lcars-2027.css         sixteen 2027 LCARS palettes (semantic colour aliases)
 fonts.css                  @font-face for Antonio (self-hosted)
 fonts/antonio-var.woff2    Antonio variable font (OFL)
 js/catalog.js              generated: 9 domains, 19 pathways, 285 isomorphisms
 js/engine.js               matching · 6-stage pipeline · pathways · scoring · ranks
 js/app.js                  SVG board, move desk, pipeline drawer, codex, intro, seal
+js/cards.js                The Deck — themes, motif icons, card markup, filter & search
 tests/engine.test.cjs      node:test suite
 tools/extract_catalog.py   regenerates js/catalog.js from ../glass-bead-game-v26
 docs/screenshot.png        README image

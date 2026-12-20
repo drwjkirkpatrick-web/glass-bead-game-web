@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-lcars-palette="luminous-blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deck · 285 Transformation Cards · The Glass Bead Game</title>
+  <meta name="description" content="Every transformation in the Glass Bead Game as a playing card: 19 pathway themes, 285 isomorphisms, LCARS 2027 colours.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Crect x='6' y='6' width='52' height='14' rx='4' fill='%23629AE8'/%3E%3Ccircle cx='32' cy='42' r='13' fill='%23629AE8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="css/lcars-2027.css">
+  <link rel="stylesheet" href="css/cards.css">
+</head>
+<body class="deck-body">
+
+  <header class="deck-top">
+    <a class="deck-back" href="./" title="Return to the Game">← The Game</a>
+    <div class="deck-title">
+      <h1>The Deck</h1>
+      <p>Two hundred and eighty-five transformations · LCARS 2027</p>
+    </div>
+    <div class="deck-meta" aria-label="Deck summary">
+      <div class="deck-readout"><b id="deck-total">285</b><span>Cards</span></div>
+      <div class="deck-readout"><b>19</b><span>Themes</span></div>
+      <div class="deck-readout"><b>15</b><span>Per theme</span></div>
+    </div>
+  </header>
+
+  <section class="deck-legend" aria-label="Transformation themes">
+    <h2 class="legend-k">Nineteen transformation themes → <b>nineteen LCARS 2027 colours</b> · tap a theme to filter</h2>
+    <div class="legend-list" id="legend-list"></div>
+  </section>
+
+  <section class="deck-tools" aria-label="Search and actions">
+    <input id="card-search" type="search" placeholder="Search the deck — title, rule, definition…" autocomplete="off" spellcheck="false" aria-label="Search the deck">
+    <button class="deck-btn" id="deck-reset" type="button">All themes</button>
+    <button class="deck-btn" id="deck-print" type="button">Print</button>
+    <span class="deck-count" id="deck-count">285 cards</span>
+  </section>
+
+  <main class="deck-main" id="deck" aria-label="Transformation cards"></main>
+
+  <footer class="deck-foot">
+    <span><b>The Deck</b> · one card per isomorphism · 19 themes × 15 cards = 285</span>
+    <span>Colours: <b>LCARS 2027 palettes</b> — one palette colour fixed to each transformation theme</span>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/cards.js"></script>
+</body>
+</html>
