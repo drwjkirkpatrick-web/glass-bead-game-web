@@ -271,6 +271,22 @@
     }
   }
 
+  /* single-card API — used by card.html and by the PNG render pipeline */
+  window.GBGCards = {
+    cardHTML: function (isoId) {
+      for (let i = 0; i < cat.pairs.length; i++) {
+        const pair = cat.pairs[i];
+        const k = pair.isos.findIndex((x) => x.id === isoId);
+        if (k !== -1) {
+          const theme = THEMES[pair.slug] || { pal: 'Luminous Blue', role: 'frame', hex: '#629AE8' };
+          return cardHTML(pair.isos[k], k, pair, theme, i + 1);
+        }
+      }
+      return '';
+    },
+    ids: function () { return cat.pairs.reduce((all, p) => all.concat(p.isos.map((x) => x.id)), []); }
+  };
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();
 })();

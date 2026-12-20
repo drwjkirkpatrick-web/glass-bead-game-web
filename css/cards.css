@@ -293,7 +293,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .c-top-l .i { font-style: normal; font-weight: 700; }
 .c-top-r { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
 
-.c-meter { flex: 0 0 auto; height: 4px; background: rgba(243, 237, 221, 0.12); }
+.c-meter { flex: 0 0 auto; height: 4px; margin-top: 2px; background: rgba(243, 237, 221, 0.18); }
 .c-meter i { display: block; height: 100%; background: var(--tc); }
 
 .c-body {

@@ -2,13 +2,14 @@
 
 Every transformation in the Glass Bead Game as a playing card: **285 PNG cards**, one per isomorphism, in **19 theme folders** (15 cards each), plus 19 **theme sheets** (5 × 3 contact sheets with the theme header).
 
-Rendered from `cards.html` with headless Chromium at **4× pixel density — 1450 × 1992 px** — with a 12 px black margin around each card.
+Rendered from `card.html` (one card per page) at **4× pixel density — 1456 × 2000 px** — inside an exact 12 px black margin on all four sides (card box 1360 × 1904 px).
 
 | | File |
 |---|---|
 | Card images | `deck/NN-slug/CC-isomorphism_id.png` — NN = theme 01–19, CC = card 01–15 (e.g. `deck/01-math-music/01-cyclic_group__circle_of_fifths.png`) |
 | Theme sheets | `deck/sheets/NN-slug.png` — the theme header + its 15 cards, 5 × 3 |
 | Live deck | https://glass-bead-game-web.vercel.app/cards |
+| Single card view | https://glass-bead-game-web.vercel.app/card?id=cyclic_group__circle_of_fifths (any `iso.id`) |
 
 Each card carries its theme's LCARS 2027 colour in `--tc`: top bar, icon block, rank, rule edge, confidence meter and rotated corner index.
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-lcars-palette="luminous-blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card · The Glass Bead Game</title>
+  <meta name="description" content="One transformation card from The Deck — The Glass Bead Game.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Crect x='6' y='6' width='52' height='14' rx='4' fill='%23629AE8'/%3E%3Ccircle cx='32' cy='42' r='13' fill='%23629AE8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="css/lcars-2027.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <style>
+    /* fixed 340 × 476 card inside a 12 px black margin: 364 × 500 CSS px exactly */
+    html, body { margin: 0; background: #000; }
+    body { width: 364px; padding: 12px; box-sizing: border-box; overflow: hidden; }
+    #stage { width: 340px; height: 476px; }
+    .card { width: 100%; }
+    .card:hover { transform: none; box-shadow: none; }
+  </style>
+</head>
+<body class="card-page">
+  <div id="stage" aria-live="polite"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/cards.js"></script>
+  <script>
+    (function () {
+      const id = new URLSearchParams(location.search).get('id') || 'cyclic_group__circle_of_fifths';
+      const stage = document.getElementById('stage');
+      // catalog data is static and trusted; cardHTML() escapes every field
+      if (window.GBGCards) stage.innerHTML = window.GBGCards.cardHTML(id);
+      document.title = 'Card · ' + id.replace(/__/g, ' ↔ ').replace(/_/g, ' ');
+    })();
+  </script>
+</body>
+</html>

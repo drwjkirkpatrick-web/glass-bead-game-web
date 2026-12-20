@@ -86,7 +86,7 @@ The whole game wears the **LCARS** idiom (Star Trek TNG, after Michael Okuda): a
 - **Card anatomy:** LCARS top bar (theme + discipline glyphs + card number), a confidence meter, the related **motif icon in the upper left** (26 hand-drawn SVG glyphs — cycle, recursion, mirror, wave, spiral, infinity, tree, network, lattice, balance, hourglass, clock, key, code, pulse, leaf, cube, orbit, scatter, layers, book, eye, dice, arrow, spark, lens — picked by scoring title, side labels and the formal rule), the isomorphism's title, both sides (`A`/`B` with domain, Latin name and definition), the formal rule, confidence, the catalogue id, and an inverted playing-card index in the bottom-right corner. The same icon is watermarked behind the text.
 - **Legend:** nineteen theme chips filter the deck; the search box matches title, rule, definitions, id and theme; **Print** lays the cards out three-up on A4 (colours preserved).
 - Reach it from **Deck** in the game's title bar, or directly at `/cards.html`; deep links like `cards.html#card-cyclic_group__circle_of_fifths` jump to one card.
-- **Offline copies:** the `deck/` folder holds every card as a high-definition PNG (`1450×1992`, 4×): `deck/NN-slug/CC-isomorphism_id.png`, plus one 5 × 3 theme sheet per pathway in `deck/sheets/` — see [`deck/README.md`](deck/README.md) for the theme table.
+- **Offline copies:** the `deck/` folder holds every card as a high-definition PNG (`1456×2000`, 4×, even 12 px margin): `deck/NN-slug/CC-isomorphism_id.png`, plus one 5 × 3 theme sheet per pathway in `deck/sheets/` — see [`deck/README.md`](deck/README.md) for the theme table. Any single card can also be opened alone at `/card?id=<iso.id>` (`card.html`).
 
 ---
 
@@ -145,6 +145,7 @@ Covers catalog integrity (19 × 15), unique ids, reachability of all domain pair
 ```
 index.html                 one page — header, board, move desk, modals
 cards.html                 The Deck — 285 transformation cards
+card.html                  one card, full page (used to render the HD PNGs)
 css/app.css                LCARS interface — frame, panels, board, pipeline, modals
 css/cards.css              playing-card styles for The Deck
 css/lcars-2027.css         sixteen 2027 LCARS palettes (semantic colour aliases)
