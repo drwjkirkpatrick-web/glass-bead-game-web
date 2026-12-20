@@ -187,6 +187,56 @@
      "bShort": "Tonal hierarchy",
      "rule": "Lerdahl's tonal pitch space embeds pitches in a metric lattice where distance correlates with perceived stability; the topology of this space predicts cognitive expectations",
      "confidence": 0.9
+    },
+    {
+     "id": "permutation_group__tone_row_serialism",
+     "title": "Permutation group  ↔  Tone row serialism",
+     "a": "Symmetric group S12: all permutations of twelve elements under composition",
+     "aShort": "Symmetric group S12",
+     "b": "Twelve-tone serialism: a tone row orders the twelve pitch classes and is worked through prime, inversion, retrograde and retrograde-inversion forms",
+     "bShort": "Twelve-tone serialism",
+     "rule": "A row is a permutation sigma in S12; transposition acts as the shift tau_k in Z12, and the four serial operations P, I, R, RI form a Klein four-group under composition",
+     "confidence": 0.93
+    },
+    {
+     "id": "euclidean_algorithm__euclidean_rhythm",
+     "title": "Euclidean algorithm  ↔  Euclidean rhythm",
+     "a": "Euclidean algorithm: gcd(a, b) computed by repeated subtraction of the smaller from the larger remainder",
+     "aShort": "Euclidean algorithm",
+     "b": "Euclidean rhythms: k onsets distributed as evenly as possible over n pulses by Bjorklund's algorithm (the tresillo 3+3+2 is E(3,8))",
+     "bShort": "Euclidean rhythms",
+     "rule": "Bjorklund's distribution repeats the same remainder step as Euclid's algorithm: the number of distinct rotations of the pattern equals gcd(k, n), and the pattern's spacing is the continued-fraction best approximation of k/n",
+     "confidence": 0.9
+    },
+    {
+     "id": "rooted_tree__schenkerian_levels",
+     "title": "Rooted tree  ↔  Schenkerian levels",
+     "a": "Rooted tree: a connected acyclic graph with a distinguished root; every node has a unique path back to it — a hierarchy of levels",
+     "aShort": "Rooted tree",
+     "b": "Schenkerian structural levels: a background Ursatz (fundamental line and bass arpeggiation) prolonged through middlegrounds to the musical foreground",
+     "bShort": "Schenkerian structural levels",
+     "rule": "Schenker's levels form a rooted tree whose root is the Ursatz: each prolongation is a branch and every foreground note descends a unique path back to a background structural tone",
+     "confidence": 0.88
+    },
+    {
+     "id": "idempotent_projection__tonic_closure",
+     "title": "Idempotent projection  ↔  Tonic closure",
+     "a": "Idempotent map: f(f(x)) = f(x); a projection P onto a subspace fixes its image pointwise",
+     "aShort": "Idempotent map",
+     "b": "Tonal closure: a cadence resolves dominant to tonic, and the tonic is a fixed point — further resolution changes nothing",
+     "bShort": "Tonal closure",
+     "rule": "Cadential resolution behaves as an idempotent operator: resolving an already-resolved tonal centre leaves it unchanged, just as P squared equals P and P fixes its image",
+     "confidence": 0.86
+    },
+    {
+     "id": "automorphism__transposition",
+     "title": "Automorphism  ↔  Transposition",
+     "a": "Automorphism: a bijection of a structure onto itself preserving its operations, phi(x*y) = phi(x)*phi(y)",
+     "aShort": "Automorphism",
+     "b": "Transposition T_k: shifting every pitch by k semitones, preserving every interval, chord and voice-leading relation",
+     "bShort": "Transposition T_k",
+     "rule": "T_k is an automorphism of the pitch-class group Z12: T_k(x + y) = T_k(x) + T_k(y), so the entire interval structure is carried onto itself unchanged",
+     "confidence": 0.91
     }
    ]
   },
@@ -296,6 +346,56 @@
      "bShort": "Hermeneutic circle",
      "rule": "Self-similarity across scales is the geometric analogue of the hermeneutic circle: the whole is understood through its parts, but each part is only understood through the whole — a recursive process that, like a fractal, never terminates yet deepens at every iteration",
      "confidence": 0.88
+    },
+    {
+     "id": "kolmogorov_complexity__ockham_razor",
+     "title": "Kolmogorov complexity  ↔  Ockham razor",
+     "a": "Kolmogorov complexity K(s): the length of the shortest program that outputs the string s — a formal measure of description length",
+     "aShort": "Kolmogorov complexity K(s)",
+     "b": "Ockham's razor: do not multiply entities beyond necessity — prefer the theory with the fewest assumptions",
+     "bShort": "Ockham's razor",
+     "rule": "Ockham's razor is the informal statement of minimum description length: the simplest theory is the shortest algorithmic explanation that generates the same observations",
+     "confidence": 0.87
+    },
+    {
+     "id": "invariant__substance",
+     "title": "Invariant  ↔  Substance",
+     "a": "Invariant: a quantity or form unchanged by a family of transformations (energy under time translation, curvature under isometry)",
+     "aShort": "Invariant",
+     "b": "Substance: that which persists as itself through change — the bearer of attributes (Aristotle's ousia, Spinoza's Deus sive Natura)",
+     "bShort": "Substance",
+     "rule": "A substance is an ontological invariant: to say what a thing is, is to name what stays the same across its accidental changes — exactly what an invariant formalizes",
+     "confidence": 0.88
+    },
+    {
+     "id": "reductio_ad_absurdum__socratic_elenchus",
+     "title": "Reductio ad absurdum  ↔  Socratic elenchus",
+     "a": "Proof by contradiction: from a hypothesis derive a contradiction and conclude its negation (reductio ad absurdum)",
+     "aShort": "Proof by contradiction",
+     "b": "Socratic elenchus: a proposed definition is refuted when its consequences contradict other commitments of the interlocutor (Plato's Meno; Aristotle's Sophistical Refutations)",
+     "bShort": "Socratic elenchus",
+     "rule": "Both proceed by showing that a claim entails what it cannot accept; the elenchus targets a person's web of commitments and the reductio an axiomatic base, but the logical form is identical",
+     "confidence": 0.9
+    },
+    {
+     "id": "continuity__zeno_problem_of_change",
+     "title": "Continuity  ↔  Zeno problem of change",
+     "a": "Continuous function: the intermediate value property — a connected domain maps to a connected image with no jumps",
+     "aShort": "Continuous function",
+     "b": "Zeno's paradoxes of motion and Aristotle's response: how can change be real if time is composed of indivisible moments?",
+     "bShort": "Zeno's paradoxes of motion and Aristotle's…",
+     "rule": "The epsilon-delta definition of continuity is the classical answer to Zeno: a moving body traces a continuous function of time, passing through every intermediate point with no first moment of motion",
+     "confidence": 0.85
+    },
+    {
+     "id": "expected_utility__phronesis",
+     "title": "Expected utility  ↔  Phronesis",
+     "a": "Decision theory: choose the act maximizing expected utility over uncertain outcomes",
+     "aShort": "Decision theory",
+     "b": "Phronesis (practical wisdom, Aristotle): right reason about what is good to do in particular circumstances — choosing right ends as well as right means",
+     "bShort": "Phronesis",
+     "rule": "Expected utility formalizes the calculative core of phronesis; what Aristotle adds is that wisdom is required to perceive the ends, not merely to optimize the means",
+     "confidence": 0.85
     }
    ]
   },
@@ -404,6 +504,56 @@
      "b": "Distinctive features (Jakobson, Halle): binary features [+/-voice, +/-nasal] defining phoneme identity",
      "bShort": "Distinctive features",
      "rule": "An interval vector characterizes a sonority by its internal interval content exactly as a feature bundle characterizes a phoneme by its internal feature contrasts; both are compact relational signatures determining perceptual identity",
+     "confidence": 0.89
+    },
+    {
+     "id": "deixis__tonic_anchor",
+     "title": "Deixis  ↔  Tonic anchor",
+     "a": "Tonal anchoring: the tonic is the reference point against which every scale degree, chord and modulation is heard as stable or unstable",
+     "aShort": "Tonal anchoring",
+     "b": "Deixis: expressions whose reference depends on the utterance context — here, now, I (Benveniste; Jakobson's shifter)",
+     "bShort": "Deixis",
+     "rule": "The tonic functions as a musical centre of deixis: each harmony is understood relative to here (the tonic), and modulation is a shift of that reference point, like a change of speaker and place",
+     "confidence": 0.87
+    },
+    {
+     "id": "garden_path__deceptive_cadence",
+     "title": "Garden path  ↔  Deceptive cadence",
+     "a": "Deceptive cadence (V to vi): the dominant's expected resolution to tonic is thwarted by a substitute chord",
+     "aShort": "Deceptive cadence",
+     "b": "Garden-path sentence: a sentence whose beginning leads the parser to one analysis that the rest overturns (The horse raced past the barn fell)",
+     "bShort": "Garden-path sentence",
+     "rule": "Both exploit a strong expectation generated by an early cue — a determiner, a dominant — and then violate it; the aesthetic effect is the cost of reanalysis",
+     "confidence": 0.88
+    },
+    {
+     "id": "ellipsis__implied_harmony",
+     "title": "Ellipsis  ↔  Implied harmony",
+     "a": "Implied harmony: a cadence or progression whose expected chord is absent — the ear supplies the missing resolution (Temperley)",
+     "aShort": "Implied harmony",
+     "b": "Ellipsis: omitted material that is understood from context (I love you — I too), recoverable from the linguistic environment",
+     "bShort": "Ellipsis",
+     "rule": "The omitted element is recovered from the structural slot it occupies: the missing tonic chord is heard because the grammar of the phrase demands it, as in ellipsis",
+     "confidence": 0.85
+    },
+    {
+     "id": "speech_community__musical_dialect",
+     "title": "Speech community  ↔  Musical dialect",
+     "a": "Musical idiom: a community's shared conventions of harmony, rhythm and form — bebop, the Viennese classical style",
+     "aShort": "Musical idiom",
+     "b": "Speech community: a group sharing norms of usage — vocabulary, pronunciation and rules of interaction (Labov)",
+     "bShort": "Speech community",
+     "rule": "A style is a dialect: fluency means knowing which moves are grammatical, what is marked, and which innovations will be heard as intelligible",
+     "confidence": 0.86
+    },
+    {
+     "id": "translation__arrangement",
+     "title": "Translation  ↔  Arrangement",
+     "a": "Arrangement and transcription: carrying a work's structure into another medium (orchestration, piano reduction) while preserving its identity",
+     "aShort": "Arrangement and transcription",
+     "b": "Translation: carrying a text's meaning into another language — equivalence of sense rather than word (Jakobson's interlingual translation)",
+     "bShort": "Translation",
+     "rule": "Jakobson's claim that translation is transmutation applies literally: an arrangement preserves the intension of the work while changing its medium of expression",
      "confidence": 0.89
     }
    ]
@@ -514,6 +664,56 @@
      "bShort": "Phenomenology of understanding",
      "rule": "Collingwood's re-enactment of past thought is isomorphic to phenomenological empathy: the historian's consciousness intentionally inhabits the agent's experience to grasp its internal meaning",
      "confidence": 0.87
+    },
+    {
+     "id": "kuhn_paradigm_shift__bachelard_rupture",
+     "title": "Kuhn paradigm shift  ↔  Bachelard rupture",
+     "a": "Kuhn's paradigm shift: a scientific revolution overturns the dominant paradigm — normal science gives way to anomaly, crisis and a new exemplar (1962)",
+     "aShort": "Kuhn's paradigm shift",
+     "b": "Epistemic rupture (Bachelard, Foucault): a break in the order of knowledge that makes the old questions unaskable",
+     "bShort": "Epistemic rupture",
+     "rule": "Both name the same discontinuity: not a change of beliefs within a framework but of the framework itself — after the shift, the old standards of proof no longer count as reasons",
+     "confidence": 0.93
+    },
+    {
+     "id": "braudel_longue_duree__structural_history",
+     "title": "Braudel longue duree  ↔  Structural history",
+     "a": "Annales longue duree: the slow time of geography, climate and deep structures beneath the time of events (Braudel, 1949)",
+     "aShort": "Annales longue duree",
+     "b": "Structural ontology: the layer of durable, anonymous structures that conditions what events can occur, beneath the chronicle of rulers and battles",
+     "bShort": "Structural ontology",
+     "rule": "The longue duree is the historical correlate of a structural ontology: events are surface perturbations whose intelligibility comes from the slow variables underneath",
+     "confidence": 0.89
+    },
+    {
+     "id": "whig_history__presentism",
+     "title": "Whig history  ↔  Presentism",
+     "a": "Whig historiography: reading the past as a march toward present ideals, judged by later standards (Butterfield's critique, 1931)",
+     "aShort": "Whig historiography",
+     "b": "Presentism: the fallacy of judging past beliefs or practices by present categories and values",
+     "bShort": "Presentism",
+     "rule": "Whig history is the historiographical form of the anachronistic fallacy: it conflates the historian's present standpoint with the standard of truth, and so reverses the direction of explanation",
+     "confidence": 0.85
+    },
+    {
+     "id": "print_revolution__habermas_public_sphere",
+     "title": "Print revolution  ↔  Habermas public sphere",
+     "a": "The printing revolution: movable type and the print market (Gutenberg to the Reformation) create a public of readers and pamphleteers",
+     "aShort": "The printing revolution",
+     "b": "Habermas's public sphere: private persons assembling as a public to reason about matters of common concern — the coffee house, the journal, the salon (1962)",
+     "bShort": "Habermas's public sphere",
+     "rule": "The public sphere is a philosophical ideal whose historical condition was a technology: print made the circulation of argument beyond the household possible, and the public use of reason a social fact",
+     "confidence": 0.9
+    },
+    {
+     "id": "age_of_revolutions__natural_rights",
+     "title": "Age of revolutions  ↔  Natural rights",
+     "a": "Atlantic revolutions (1776-1804): colonies and estates overthrow monarchies and found republics — America, France, Haiti",
+     "aShort": "Atlantic revolutions",
+     "b": "Natural rights and social contract theory: Locke's rights to life, liberty and property; Rousseau; the Declaration of the Rights of Man (1789)",
+     "bShort": "Natural rights and social contract theory",
+     "rule": "The revolutions were argued and fought in the language of a philosophy: natural rights translated a normative theory into a historical event, and the event made the theory a political institution",
+     "confidence": 0.92
     }
    ]
   },
@@ -623,6 +823,56 @@
      "bShort": "Differential equations",
      "rule": "The nonlinear ODE system has a first integral H(x,y) = δx - γln(x) + βy - αln(y); equilibrium orbits in phase space are closed curves, predicting periodic population oscillations",
      "confidence": 0.94
+    },
+    {
+     "id": "phyllotaxis__golden_angle",
+     "title": "Phyllotaxis  ↔  Golden angle",
+     "a": "Phyllotaxis: spiral arrangements of leaves, seeds and florets, with a divergence angle between successive primordia",
+     "aShort": "Phyllotaxis",
+     "b": "Golden angle: 360 degrees times (1 - 1/phi), about 137.5 degrees — successive points on the golden spiral, equidistributed with no two rays coincident",
+     "bShort": "Golden angle",
+     "rule": "Primordia form at the golden angle because the continued fraction [1;1,1,...] converges more slowly than any other, giving the most uniform packing; the number of visible spirals is a Fibonacci number",
+     "confidence": 0.96
+    },
+    {
+     "id": "bacterial_chemotaxis__gradient_ascent",
+     "title": "Bacterial chemotaxis  ↔  Gradient ascent",
+     "a": "Bacterial chemotaxis: E. coli alternates runs and tumbles to drift up a chemical gradient (Berg and Brown)",
+     "aShort": "Bacterial chemotaxis",
+     "b": "Gradient ascent and stochastic optimization: repeatedly step along an estimate of the gradient of an objective, with noise",
+     "bShort": "Gradient ascent and stochastic optimization",
+     "rule": "The biased random walk of a tumbling bacterium is stochastic gradient ascent: run times lengthen up the gradient, a derivative-free hill climb whose expected drift points to the source",
+     "confidence": 0.89
+    },
+    {
+     "id": "honeycomb__hexagonal_tiling",
+     "title": "Honeycomb  ↔  Hexagonal tiling",
+     "a": "Honeycomb cells: hexagonal wax cells built by honeybees, economical in wax and area",
+     "aShort": "Honeycomb cells",
+     "b": "Hexagonal tiling (honeycomb theorem): among all partitions of the plane into equal-area regions, the regular hexagon minimizes perimeter (Hales, 2001)",
+     "bShort": "Hexagonal tiling",
+     "rule": "The comb solves a planar isoperimetric partitioning problem: the hexagon is optimal because it tiles with minimal boundary per unit area — a conjecture proved by Hales after two millennia",
+     "confidence": 0.91
+    },
+    {
+     "id": "leaf_venation__flow_network",
+     "title": "Leaf venation  ↔  Flow network",
+     "a": "Leaf venation: hierarchical branching networks of veins irrigating the blade — a space-filling reticulation",
+     "aShort": "Leaf venation",
+     "b": "Network flow: directed graphs with capacities; minimum spanning trees and optimal transport over networks (max-flow/min-cut)",
+     "bShort": "Network flow",
+     "rule": "Venation approaches an optimal transport network: the xylem obeys Kirchhoff's laws and Murray's law of vessel branching, and the resulting reticulation is near-minimum resistance flow for the leaf area",
+     "confidence": 0.87
+    },
+    {
+     "id": "lizard_rps__cyclic_dominance",
+     "title": "Lizard rps  ↔  Cyclic dominance",
+     "a": "Side-blotched lizards (Uta stansburiana): three throat-colour morphs — orange, blue, yellow — displace one another in a rock-paper-scissors cycle",
+     "aShort": "Side-blotched lizards",
+     "b": "Non-transitive game (rock-paper-scissors): a payoff matrix with cyclic dominance and no pure-strategy Nash equilibrium",
+     "bShort": "Non-transitive game",
+     "rule": "The three-morph cycle is the biological realization of a non-transitive tournament: each strategy beats one and loses to another, so the population oscillates and all three morphs persist",
+     "confidence": 0.9
     }
    ]
   },
@@ -732,6 +982,56 @@
      "bShort": "Discourse ethics",
      "rule": "Communicative action ↔ ideal speech situation; rationality is the capacity to redeem validity claims through argument",
      "confidence": 0.91
+    },
+    {
+     "id": "kripke_rigid_designation__proper_names",
+     "title": "Kripke rigid designation  ↔  Proper names",
+     "a": "Kripke's rigid designation: a proper name refers to the same individual in every possible world; Aristotle is not equivalent to the teacher of Alexander (Naming and Necessity, 1980)",
+     "aShort": "Kripke's rigid designation",
+     "b": "Proper names and referring expressions: how names pick out individuals — the problem of same reference under different descriptions",
+     "bShort": "Proper names and referring expressions",
+     "rule": "A rigid designator fixes its referent at the actual world and keeps it across counterfactuals; description-based accounts (Frege, Russell) fail when the descriptive content holds only contingently",
+     "confidence": 0.9
+    },
+    {
+     "id": "metaphor__pragmatic_inference",
+     "title": "Metaphor  ↔  Pragmatic inference",
+     "a": "Metaphor: an expression used to say something beyond its literal content — theories from Aristotle to Davidson (What Metaphors Mean, 1978)",
+     "aShort": "Metaphor",
+     "b": "Pragmatic inference: implicature and figurative meaning generated by relevance and context (Grice; Sperber and Wilson)",
+     "bShort": "Pragmatic inference",
+     "rule": "A metaphor is a pragmatic phenomenon: the literal sentence merely prompts the hearer to derive the intended propositional content by relevance-guided inference",
+     "confidence": 0.88
+    },
+    {
+     "id": "chinese_room__syntax_semantics_gap",
+     "title": "Chinese room  ↔  Syntax semantics gap",
+     "a": "Searle's Chinese room: symbol manipulation (syntax) alone does not constitute understanding (semantics) (1980)",
+     "aShort": "Searle's Chinese room",
+     "b": "Syntax and semantics: a formal grammar generates well-formed expressions without determining their interpretation",
+     "bShort": "Syntax and semantics",
+     "rule": "The room's rulebook is a grammar: it maps Chinese characters to characters while the operator knows none of the meanings — formal symbol manipulation is not sufficient for semantic content",
+     "confidence": 0.89
+    },
+    {
+     "id": "universal_grammar__innate_ideas",
+     "title": "Universal grammar  ↔  Innate ideas",
+     "a": "Universal Grammar (Chomsky): a biologically grounded language faculty constrains which grammars a human can acquire, on the poverty-of-the-stimulus argument",
+     "aShort": "Universal Grammar",
+     "b": "Innate ideas (Descartes, Leibniz): certain principles are in the mind prior to experience — nihil est in intellectu quod non prius in sensu, except the intellect itself",
+     "bShort": "Innate ideas",
+     "rule": "Universal Grammar is the modern formal version of the rationalist argument: the features shared by all human languages cannot be induced from the data alone, so the schema must be given",
+     "confidence": 0.9
+    },
+    {
+     "id": "indexicality__deixis",
+     "title": "Indexicality  ↔  Deixis",
+     "a": "Indexicality (Kaplan, Demonstratives): I, now, here express characters that determine a referent from the context of utterance",
+     "aShort": "Indexicality",
+     "b": "Deixis: person, time and place reference anchored in the speech event (I, you, here, now, this)",
+     "bShort": "Deixis",
+     "rule": "The philosophical puzzle of indexicals is the linguistic fact of deixis: truth conditions depend on the context of utterance, and the character is the rule from context to content",
+     "confidence": 0.88
     }
    ]
   },
@@ -841,6 +1141,56 @@
      "bShort": "Harmonic progression and tension-release",
      "rule": "Stress accumulation at a fault ↔ harmonic tension built by prolongation of a dominant; rupture / earthquake ↔ cadential resolution; the seismic recurrence interval maps to the cadential period of a tonal work",
      "confidence": 0.87
+    },
+    {
+     "id": "insect_chorus__polyrhythm",
+     "title": "Insect chorus  ↔  Polyrhythm",
+     "a": "Cicada and katydid choruses: thousands of singers calling at once, with species-specific rhythms that synchronize or alternate",
+     "aShort": "Cicada and katydid choruses",
+     "b": "Polyrhythm and hocket: two or more independent rhythmic cycles sounding together — interlocking patterns in which one voice fills the gaps of another",
+     "bShort": "Polyrhythm and hocket",
+     "rule": "Chorus synchrony is coupled-oscillator polyrhythm: conspecifics that chirp in alternation form a hocket, each voice keeping time in the gaps of the other",
+     "confidence": 0.86
+    },
+    {
+     "id": "forest_succession__theme_and_variations",
+     "title": "Forest succession  ↔  Theme and variations",
+     "a": "Ecological succession: an orderly sequence of communities replacing one another — moss, grass, shrub, forest",
+     "aShort": "Ecological succession",
+     "b": "Theme and variations: a theme presented and then restated in transformed forms (ornamented, minor, augmented) before closing",
+     "bShort": "Theme and variations",
+     "rule": "Succession is variation on a theme: the same energy and niche is restated by a changing ensemble, each stage modifying the material of the last until a climax community closes the form",
+     "confidence": 0.87
+    },
+    {
+     "id": "firefly_synchrony__phase_locking",
+     "title": "Firefly synchrony  ↔  Phase locking",
+     "a": "Firefly synchrony: male Photinus pyralis flash in unison along riverbanks — a coupled-oscillator phenomenon (Strogatz)",
+     "aShort": "Firefly synchrony",
+     "b": "Rhythmic entrainment: many performers locking to a shared pulse without a conductor",
+     "bShort": "Rhythmic entrainment",
+     "rule": "Firefly flashing and ensemble playing obey the same mathematics: local phase coupling of identical oscillators produces global synchrony once coupling strength crosses a threshold",
+     "confidence": 0.9
+    },
+    {
+     "id": "dolphin_signature_whistle__motif",
+     "title": "Dolphin signature whistle  ↔  Motif",
+     "a": "Dolphin signature whistles: individually distinctive whistle contours used to identify a caller — the name of a dolphin",
+     "aShort": "Dolphin signature whistles",
+     "b": "Motif: a short, recognizable pattern that identifies a theme or character (idee fixe, leitmotif)",
+     "bShort": "Motif",
+     "rule": "The signature whistle is a motif in the precise musical sense: a contour of a few seconds that identifies its owner and is copied by others as a form of address",
+     "confidence": 0.88
+    },
+    {
+     "id": "braided_river__polyphonic_texture",
+     "title": "Braided river  ↔  Polyphonic texture",
+     "a": "Braided river: channels split and rejoin across a floodplain — an interconnected network with multiple simultaneous paths",
+     "aShort": "Braided river",
+     "b": "Polyphonic texture: multiple independent voices, each with its own contour, sounding in the same span",
+     "bShort": "Polyphonic texture",
+     "rule": "Braided channels are polyphonic texture: independent strands divide and reunite, sharing one floodplain (one harmony) while each follows its own path",
+     "confidence": 0.85
     }
    ]
   },
@@ -950,6 +1300,56 @@
      "bShort": "Fourier analysis",
      "rule": "DFT: X[k] = Σ x[n] e^{-2πikn/N}; the FFT computes it in O(N log N); filtering is pointwise multiplication in the frequency domain via the convolution theorem",
      "confidence": 0.96
+    },
+    {
+     "id": "content_addressing__hash_function",
+     "title": "Content addressing  ↔  Hash function",
+     "a": "Content-addressed storage and cryptographic hashes: a key computed from the data itself — SHA-256, Git objects",
+     "aShort": "Content-addressed storage and cryptographic…",
+     "b": "Hash function: a map h from data to a fixed-size fingerprint that is collision-resistant and easy to compute",
+     "bShort": "Hash function",
+     "rule": "Content addressing replaces location by identity: the address is h(content) in a huge finite space, so equality of addresses is a probabilistic equivalence relation",
+     "confidence": 0.93
+    },
+    {
+     "id": "public_key_cryptography__trapdoor_function",
+     "title": "Public key cryptography  ↔  Trapdoor function",
+     "a": "Public-key cryptography (RSA, Diffie-Hellman): a message encrypted with a public key can be opened only by its private partner",
+     "aShort": "Public-key cryptography",
+     "b": "Trapdoor one-way function: easy to compute f(x), infeasible to invert unless a secret trapdoor is known",
+     "bShort": "Trapdoor one-way function",
+     "rule": "RSA is the arithmetic of trapdoors: multiplying two large primes is easy, factoring is not — the public key is f, the private key the inverse the trapdoor furnishes",
+     "confidence": 0.95
+    },
+    {
+     "id": "distributed_consensus__byzantine_agreement",
+     "title": "Distributed consensus  ↔  Byzantine agreement",
+     "a": "Distributed consensus: replicated servers agree on one log despite crashes and malicious nodes (Paxos, Raft, blockchains)",
+     "aShort": "Distributed consensus",
+     "b": "Byzantine agreement problem: n processes, at most f faulty, must agree — solvable if and only if n > 3f (Lamport, Shostak and Pease, 1982)",
+     "bShort": "Byzantine agreement problem",
+     "rule": "Every consensus protocol is an algorithm for Byzantine agreement: safety and liveness are proofs about the worst-case intersection of honest quorums n > 3f",
+     "confidence": 0.91
+    },
+    {
+     "id": "relational_database__set_theory",
+     "title": "Relational database  ↔  Set theory",
+     "a": "Relational database: tables as relations, rows as tuples, queries in relational algebra (Codd, 1970)",
+     "aShort": "Relational database",
+     "b": "Relational algebra and set theory: select, project, join and union — operations on sets of tuples closed under composition",
+     "bShort": "Relational algebra and set theory",
+     "rule": "A SQL query is a formula of relational algebra: SELECT is projection, WHERE is selection, JOIN is natural join, and the optimizer rewrites terms using set identities",
+     "confidence": 0.94
+    },
+    {
+     "id": "camera_calibration__projective_geometry",
+     "title": "Camera calibration  ↔  Projective geometry",
+     "a": "Camera calibration and computer vision: mapping 3D points to image pixels via a camera matrix and pinhole projection",
+     "aShort": "Camera calibration and computer vision",
+     "b": "Projective geometry: points at infinity, homogeneous coordinates, homographies as invertible linear maps on projective space",
+     "bShort": "Projective geometry",
+     "rule": "The pinhole camera is a projective map from P3 to P2 and calibration is the estimation of that homography — straight lines stay straight, parallelism is lost, and cross-ratios are the invariants",
+     "confidence": 0.92
     }
    ]
   },
@@ -1059,6 +1459,56 @@
      "bShort": "Regenerative growth in plants",
      "rule": "Animal stem cell niche ≅ plant meristem: both are populations of undifferentiated, self-renewing cells whose fate is determined by positional signals; Wnt/Notch ≅ auxin/cytokinin gradients",
      "confidence": 0.94
+    },
+    {
+     "id": "antibiotic_resistance__natural_selection",
+     "title": "Antibiotic resistance  ↔  Natural selection",
+     "a": "Antibiotic resistance: surviving bacteria reproduce, so resistance alleles spread under drug pressure",
+     "aShort": "Antibiotic resistance",
+     "b": "Natural selection: differential reproduction of heritable variants under environmental pressure (Darwin, 1859)",
+     "bShort": "Natural selection",
+     "rule": "Antibiotic resistance is natural selection observable in days: the drug is the selective environment, resistance genes are the heritable variation, and the resistant lineage's growth is fitness made visible",
+     "confidence": 0.95
+    },
+    {
+     "id": "inflammation__wildfire",
+     "title": "Inflammation  ↔  Wildfire",
+     "a": "Acute inflammation: heat, redness, swelling, pain — a local defence that clears injury and infection and then resolves",
+     "aShort": "Acute inflammation",
+     "b": "Wildfire: a disturbance that clears dead biomass, returns nutrients to soil and triggers regeneration (serotiny)",
+     "bShort": "Wildfire",
+     "rule": "Inflammation is a controlled burn: the same signals trigger a localized destructive response whose value depends on containment — chronic inflammation, like a runaway fire, destroys its host",
+     "confidence": 0.86
+    },
+    {
+     "id": "herd_immunity__firebreak",
+     "title": "Herd immunity  ↔  Firebreak",
+     "a": "Herd immunity: enough immune individuals in a population block chains of transmission",
+     "aShort": "Herd immunity",
+     "b": "Firebreak: a strip cleared of fuel that stops a fire's spread",
+     "bShort": "Firebreak",
+     "rule": "Vaccinated individuals are the firebreak of an epidemic: transmission per link drops below one when the immune fraction exceeds 1 - 1/R0, exactly as a firebreak deprives the front of fuel",
+     "confidence": 0.89
+    },
+    {
+     "id": "nephron__wetland_filter",
+     "title": "Nephron  ↔  Wetland filter",
+     "a": "Renal glomerulus: a pressure-driven filter — plasma is ultrafiltered across the podocyte slit diaphragm, then selectively reabsorbed",
+     "aShort": "Renal glomerulus",
+     "b": "Wetland: a hydrological filter that slows water, traps sediment and metabolizes nutrients",
+     "bShort": "Wetland",
+     "rule": "The nephron is a constructed wetland: both are semipermeable interfaces separating fluid from waste by pressure and selective reabsorption, with the loop of Henle acting as a countercurrent multiplier like tidal marsh channels",
+     "confidence": 0.85
+    },
+    {
+     "id": "immune_memory__seed_bank",
+     "title": "Immune memory  ↔  Seed bank",
+     "a": "Immunological memory: long-lived memory B and T cells remember past antigens and mount a faster secondary response",
+     "aShort": "Immunological memory",
+     "b": "Seed bank: dormant seeds in soil that preserve genetic diversity and allow rapid regeneration after disturbance",
+     "bShort": "Seed bank",
+     "rule": "Memory lymphocytes are a seed bank for the immune system: a standing reserve of dormant variants that germinate quickly when the same antigen returns",
+     "confidence": 0.87
     }
    ]
   },
@@ -1168,6 +1618,56 @@
      "bShort": "Gregorian chant modal system",
      "rule": "The church modes preserve a transformed trace of the Greek modal system; the liturgy inherits the speculative music theory of antiquity",
      "confidence": 0.88
+    },
+    {
+     "id": "printing_press__music_printing",
+     "title": "Printing press  ↔  Music printing",
+     "a": "Printing press: movable type makes books cheap and reproducible (Gutenberg, c. 1450), spreading literacy and dissent",
+     "aShort": "Printing press",
+     "b": "Music printing: Ottaviano Petrucci's multiple-impression press (Harmonice Musices Odhecaton, 1501) makes polyphony portable and standardized",
+     "bShort": "Music printing",
+     "rule": "Music printing is a special case of the print revolution: the same technology that fixed the text of the Bible fixed the text of the Mass, so polyphony could travel without singers — and the work became a stable object",
+     "confidence": 0.93
+    },
+    {
+     "id": "reformation__chorale",
+     "title": "Reformation  ↔  Chorale",
+     "a": "The Protestant Reformation: Luther's vernacular Bible and congregational hymn (Ein feste Burg, 1529)",
+     "aShort": "The Protestant Reformation",
+     "b": "Chorale: a strophic hymn set for congregation in the vernacular, simple harmony, the melody carried by the people",
+     "bShort": "Chorale",
+     "rule": "The chorale was the Reformation's musical instrument: putting the tune in the voice of the whole congregation enacted the priesthood of all believers in sound",
+     "confidence": 0.92
+    },
+    {
+     "id": "colonial_exchange__creolization",
+     "title": "Colonial exchange  ↔  Creolization",
+     "a": "Colonial exchange: trade routes move people, goods and sounds across empires — the Atlantic slave trade, the port of Havana",
+     "aShort": "Colonial exchange",
+     "b": "Musical creolization: African, European and Indigenous forms mixing into new genres — son cubano, jazz, samba",
+     "bShort": "Musical creolization",
+     "rule": "Creolized genres are the sonic record of colonial exchange: the clave and call-and-response are West African structures remade under new conditions, and their spread traces the routes of trade",
+     "confidence": 0.9
+    },
+    {
+     "id": "diaspora__migrant_music",
+     "title": "Diaspora  ↔  Migrant music",
+     "a": "Diaspora and migration: displaced and dispersed communities carry practices with them (Irish famine emigration, the Great Migration)",
+     "aShort": "Diaspora and migration",
+     "b": "Diasporic music: genres that travel and hybridize with the host culture — Irish-American, Chicago blues, klezmer",
+     "bShort": "Diasporic music",
+     "rule": "Diaspora music is migration made audible: a repertoire carried in memory, adapted to new audiences, marking the border between remembered homeland and present",
+     "confidence": 0.88
+    },
+    {
+     "id": "recording_era__national_audience",
+     "title": "Recording era  ↔  National audience",
+     "a": "Mass media in the twentieth century: radio and records create shared national audiences (1930s-1950s)",
+     "aShort": "Mass media in the twentieth century",
+     "b": "The recording era: records standardize performance and let regional styles become national (country, blues, fado)",
+     "bShort": "The recording era",
+     "rule": "Recording is a historical event: the same performance heard by millions fixes a style, creates a canon, and makes the local into the national",
+     "confidence": 0.86
     }
    ]
   },
@@ -1277,6 +1777,56 @@
      "bShort": "Continuous variation and development",
      "rule": "Continuous variation makes Heraclitean flux audible: the musical substance is always becoming, never resting in a fixed identity",
      "confidence": 0.9
+    },
+    {
+     "id": "gadamer_play__performance",
+     "title": "Gadamer play  ↔  Performance",
+     "a": "Gadamer's play: the mode of being of the artwork is play — the player is played by the game (Truth and Method, 1960)",
+     "aShort": "Gadamer's play",
+     "b": "Performance: the work exists only in being performed — interpretation and the fusion of horizons between performer and listener",
+     "bShort": "Performance",
+     "rule": "Performance is Gadamer's play made concrete: the piece is not an object but an event in which performer and listener are taken up into a structure that exceeds both",
+     "confidence": 0.88
+    },
+    {
+     "id": "culture_industry__standard_song",
+     "title": "Culture industry  ↔  Standard song",
+     "a": "Adorno's culture industry: standardized mass culture produces false needs and passive consumption (Dialectic of Enlightenment, 1944)",
+     "aShort": "Adorno's culture industry",
+     "b": "The popular song: standardized 32-bar form with interchangeable parts, produced for the market as commodity",
+     "bShort": "The popular song",
+     "rule": "The song's standardization is the philosophical thesis in musical form: its form predigests the listener's response — exactly what Adorno meant by the regression of hearing",
+     "confidence": 0.86
+    },
+    {
+     "id": "bergson_duree__rhythm",
+     "title": "Bergson duree  ↔  Rhythm",
+     "a": "Bergson's duree: lived time as interpenetrating, qualitative duration, opposed to spatialized clock time (Time and Free Will, 1889)",
+     "aShort": "Bergson's duree",
+     "b": "Rhythm and metre: felt time organized into pulse and pattern — musical time is experienced, not measured",
+     "bShort": "Rhythm and metre",
+     "rule": "Music's time is duree rather than temps: a bar of silence and a bar of sound occupy the same clock-time but not the same lived duration — rhythm is the form of qualitative time",
+     "confidence": 0.87
+    },
+    {
+     "id": "leibniz_preestablished_harmony__counterpoint",
+     "title": "Leibniz preestablished harmony  ↔  Counterpoint",
+     "a": "Leibniz's pre-established harmony: monads have no windows; they agree because each follows its own law in a divinely coordinated order",
+     "aShort": "Leibniz's pre-established harmony",
+     "b": "Counterpoint: independent voices follow their own melodic laws yet agree at every consonance, without a conductor",
+     "bShort": "Counterpoint",
+     "rule": "Counterpoint is a pre-established harmony: each voice moves by its own rules and the chords are an unintended concord — coordinated in advance, no voice hearing the other",
+     "confidence": 0.85
+    },
+    {
+     "id": "whitehead_process__musical_flow",
+     "title": "Whitehead process  ↔  Musical flow",
+     "a": "Whitehead's process philosophy: reality is composed of events becoming, not substances — creativity and prehension (Process and Reality, 1929)",
+     "aShort": "Whitehead's process philosophy",
+     "b": "Musical flow: a piece is a succession of sounding events, each taking up the last; the note exists as an event in the river of time",
+     "bShort": "Musical flow",
+     "rule": "Music is Whitehead's ontology exemplified: the fundamental entity is an event with temporal extension, and a melody is a chain of prehensions — nothing is a static chord",
+     "confidence": 0.85
     }
    ]
   },
@@ -1386,6 +1936,56 @@
      "bShort": "Set theory",
      "rule": "A set/dict is a computable set: membership test is the characteristic function, union/intersection/difference implement set operations, dict keys form a set with value annotations",
      "confidence": 0.93
+    },
+    {
+     "id": "halting_problem__undecidability",
+     "title": "Halting problem  ↔  Undecidability",
+     "a": "Undecidability in practice: termination checkers and static analyzers can only prove partial correctness — some loops will run forever",
+     "aShort": "Undecidability in practice",
+     "b": "Halting problem: no total algorithm can decide, for every program and input, whether the program halts (Turing, 1936)",
+     "bShort": "Halting problem",
+     "rule": "Termination analysis is bounded by Turing's theorem: a sound and complete halt oracle is impossible, so every lint rule, type checker and analyzer accepts a conservative approximation",
+     "confidence": 0.94
+    },
+    {
+     "id": "knaster_tarski__fixed_point_iteration",
+     "title": "Knaster tarski  ↔  Fixed point iteration",
+     "a": "Fixed-point iteration in dataflow analysis: start from undefined and iterate the transfer function until abstract values stabilize (type inference, constant propagation)",
+     "aShort": "Fixed-point iteration in dataflow analysis",
+     "b": "Knaster-Tarski fixed point theorem: every monotone operator on a complete lattice has a least fixed point, reached by iterating from bottom",
+     "bShort": "Knaster-Tarski fixed point theorem",
+     "rule": "The compiler's fixed-point loop is Knaster-Tarski: the transfer function is monotone on the lattice of abstract values, iteration from bottom reaches the least fixed point, and it terminates because the lattice has finite height",
+     "confidence": 0.92
+    },
+    {
+     "id": "graph_colouring__register_allocation",
+     "title": "Graph colouring  ↔  Register allocation",
+     "a": "Register allocation: map program variables to registers so interfering live ranges never share one — colouring the interference graph",
+     "aShort": "Register allocation",
+     "b": "Graph colouring: assign colours to vertices so no edge joins equal colours — NP-complete in general, chromatic number chi",
+     "bShort": "Graph colouring",
+     "rule": "Register allocation is graph colouring: each variable is a vertex, each overlapping live range an edge, each register a colour; spilling a variable is giving up on a proper colouring (Chaitin et al., 1981)",
+     "confidence": 0.93
+    },
+    {
+     "id": "partial_order__build_dependency_dag",
+     "title": "Partial order  ↔  Build dependency dag",
+     "a": "Build dependency graph: make and package managers resolve dependencies as a partial order — topological sort; cycles are errors",
+     "aShort": "Build dependency graph",
+     "b": "Partial order: a reflexive, antisymmetric, transitive relation; a topological order is a linear extension of it",
+     "bShort": "Partial order",
+     "rule": "A build graph is a finite poset written as a DAG: topological ordering is the linear extension, and a circular dependency proves the relation fails antisymmetry",
+     "confidence": 0.9
+    },
+    {
+     "id": "linear_logic__ownership_types",
+     "title": "Linear logic  ↔  Ownership types",
+     "a": "Affine and ownership types (Rust): each value has one owner and is used at most once; the borrow checker rejects use-after-move",
+     "aShort": "Affine and ownership types",
+     "b": "Linear logic (Girard, 1987): propositions as resources — assumptions cannot be freely duplicated or discarded (no contraction, no weakening)",
+     "bShort": "Linear logic",
+     "rule": "Rust's ownership discipline is linear logic in the compiler: a heap value is a resource consumed at most once, and the borrow checker is the proof net that enforces the discipline",
+     "confidence": 0.89
     }
    ]
   },
@@ -1495,6 +2095,56 @@
      "bShort": "Orchestration and arrangement",
      "rule": "Abstraction hides implementation behind an interface; orchestration hides inner voices behind the perceived timbral blend — a module's public API ↔ an instrument's heard timbre, its private methods ↔ the concealed inner voices that produce it",
      "confidence": 0.88
+    },
+    {
+     "id": "concurrency__counterpoint",
+     "title": "Concurrency  ↔  Counterpoint",
+     "a": "Concurrent processes: independent threads communicating through channels, synchronized by rendezvous (CSP, Hoare)",
+     "aShort": "Concurrent processes",
+     "b": "Counterpoint: independent melodic lines sounding together, governed by consonance rules and imitation",
+     "bShort": "Counterpoint",
+     "rule": "Counterpoint is concurrency with a shared clock: each voice is a process, the rules of consonance are the synchronization discipline, and imitation is message passing",
+     "confidence": 0.87
+    },
+    {
+     "id": "version_control__theme_and_variations",
+     "title": "Version control  ↔  Theme and variations",
+     "a": "Version control history: a sequence of commits, each a variation of the previous state, with branches and merges",
+     "aShort": "Version control history",
+     "b": "Theme and variations: a theme restated in altered forms, with developments and returns",
+     "bShort": "Theme and variations",
+     "rule": "A commit chain is a variation form: each commit transforms the previous state, branches are alternative variations, and a merge is a recapitulation reconciling two lines",
+     "confidence": 0.85
+    },
+    {
+     "id": "perceptual_coding__orchestral_economy",
+     "title": "Perceptual coding  ↔  Orchestral economy",
+     "a": "Lossy compression (MP3, Opus): psychoacoustic coding discards masked detail to shrink audio",
+     "aShort": "Lossy compression",
+     "b": "Orchestration economy: writing only the essential voices, letting perception fill in what is masked or implied",
+     "bShort": "Orchestration economy",
+     "rule": "Perceptual audio coding is applied orchestration theory: the masking model decides which partials a listener cannot hear, and the encoder omits exactly what a good orchestrator would not write",
+     "confidence": 0.86
+    },
+    {
+     "id": "interpreter__improvisation",
+     "title": "Interpreter  ↔  Improvisation",
+     "a": "Interpreter: a program executed step by step by a runtime, versus a compiler that translates ahead of time",
+     "aShort": "Interpreter",
+     "b": "Improvisation: a performance generated in the moment, versus a composition fixed in advance",
+     "bShort": "Improvisation",
+     "rule": "An interpreter is to a compiler what improvisation is to composition: same language, same output medium, but the decisions are deferred to performance time",
+     "confidence": 0.88
+    },
+    {
+     "id": "refactoring__reharmonization",
+     "title": "Refactoring  ↔  Reharmonization",
+     "a": "Refactoring: restructuring code without changing its behaviour — semantic equivalence under transformation",
+     "aShort": "Refactoring",
+     "b": "Reharmonization: replacing the chords under a melody while keeping the melody's identity",
+     "bShort": "Reharmonization",
+     "rule": "Reharmonization is refactoring in the tonal domain: the behaviour (the melodic line) is preserved while the inner structure changes beneath it",
+     "confidence": 0.89
     }
    ]
   },
@@ -1604,6 +2254,56 @@
      "bShort": "Linguistic dialect",
      "rule": "Dialectal variation ↔ paradigmatic variation; both are coherent systems for expressing the same underlying content, differing in surface structure and habitual patterns of thought",
      "confidence": 0.89
+    },
+    {
+     "id": "anaphora__variable_binding",
+     "title": "Anaphora  ↔  Variable binding",
+     "a": "Variable binding and scope: an identifier resolves to the nearest enclosing declaration — lexical scoping; closures capture bindings",
+     "aShort": "Variable binding and scope",
+     "b": "Anaphora: a pronoun refers back to an antecedent (the cat ... it); binding theory governs which antecedents are possible",
+     "bShort": "Anaphora",
+     "rule": "Name resolution is anaphora: the scope rules decide which declaration an identifier binds to, exactly as binding constraints decide which noun phrase a pronoun may pick up",
+     "confidence": 0.89
+    },
+    {
+     "id": "semantic_change__deprecation",
+     "title": "Semantic change  ↔  Deprecation",
+     "a": "API deprecation: an old function stays but its contract changes; callers are warned and migrated",
+     "aShort": "API deprecation",
+     "b": "Semantic change: a word's meaning shifts over time — broadening, narrowing, amelioration and pejoration",
+     "bShort": "Semantic change",
+     "rule": "Deprecation is semantic change managed in time: the old form persists with shifted guarantees, and the changelog is the etymological record of the drift",
+     "confidence": 0.85
+    },
+    {
+     "id": "code_switching__multiparadigm",
+     "title": "Code switching  ↔  Multiparadigm",
+     "a": "Multiparadigm languages: mixing functional, object-oriented and imperative code in one program (Python, Kotlin)",
+     "aShort": "Multiparadigm languages",
+     "b": "Code-switching: a speaker alternates between languages or registers within a conversation, following community rules (Gumperz, Labov)",
+     "bShort": "Code-switching",
+     "rule": "The grammar of code-switching (matrix language plus embedded fragments) is the grammar of polyglot programs: one host paradigm sets the frame, other styles embed at licensed sites",
+     "confidence": 0.85
+    },
+    {
+     "id": "orthography__style_conventions",
+     "title": "Orthography  ↔  Style conventions",
+     "a": "Style conventions: formatter rules for indentation, naming and punctuation of code (PEP 8, gofmt)",
+     "aShort": "Style conventions",
+     "b": "Orthography: conventional spelling and punctuation — normative rules standardized by usage and authority",
+     "bShort": "Orthography",
+     "rule": "Style guides are orthographies: arbitrary conventions made binding because they let readers parse faster, with authority from the community rather than the grammar",
+     "confidence": 0.86
+    },
+    {
+     "id": "etymology__git_blame",
+     "title": "Etymology  ↔  Git blame",
+     "a": "Version history and git blame: a line-by-line record of who changed what, when and why (commit messages)",
+     "aShort": "Version history and git blame",
+     "b": "Etymology: the history of a word — roots, borrowings and shifts recovered from written records",
+     "bShort": "Etymology",
+     "rule": "Git blame is etymology for code: both reconstruct the biography of a form from layered records and explain the present oddity by its origin",
+     "confidence": 0.87
     }
    ]
   },
@@ -1712,6 +2412,56 @@
      "b": "Metaphysics: the study of the fundamental nature of reality — what exists, what is real, what is mere appearance",
      "bShort": "Metaphysics",
      "rule": "The metaphysical question 'what is real?' maps to the computational question 'what is simulated?'; Plato's cave maps to the rendering pipeline, Leibniz's possible worlds to procedurally generated ones, Baudrillard's simulacra to deepfakes and virtual avatars — a virtual world is a metaphysics experiment, a reality whose substrate is computation rather than matter",
+     "confidence": 0.85
+    },
+    {
+     "id": "hermeneutics__code_reading",
+     "title": "Hermeneutics  ↔  Code reading",
+     "a": "Reading unfamiliar code: understanding a function from the module and the module from its functions — comments, history and tests as context",
+     "aShort": "Reading unfamiliar code",
+     "b": "Hermeneutics: interpretation as the circle between part and whole — a text is understood from its context and vice versa (Gadamer, Heidegger)",
+     "bShort": "Hermeneutics",
+     "rule": "The hermeneutic circle is the experience of every code review: no line is meaningful before the system is understood, and the system is understood only through its lines",
+     "confidence": 0.87
+    },
+    {
+     "id": "empiricism__test_suite",
+     "title": "Empiricism  ↔  Test suite",
+     "a": "Test-driven development: knowledge of correctness comes from running tests; a failing test falsifies the change (Popper's falsifiability in CI)",
+     "aShort": "Test-driven development",
+     "b": "Empiricism: knowledge derives from observation and experiment — theories stand or fall on the evidence (Bacon, Hume)",
+     "bShort": "Empiricism",
+     "rule": "A test suite is a laboratory: hypotheses about behaviour meet observations on every commit, and a failure is falsification made cheap and fast",
+     "confidence": 0.9
+    },
+    {
+     "id": "social_contract__open_source_licence",
+     "title": "Social contract  ↔  Open source licence",
+     "a": "Open-source licence: reciprocal terms of use — MIT gives, GPL binds derivative works to the same freedom (copyleft)",
+     "aShort": "Open-source licence",
+     "b": "Social contract: legitimate authority rests on mutual agreement among free agents (Hobbes, Locke, Rousseau)",
+     "bShort": "Social contract",
+     "rule": "A licence is a social contract in code: rights and duties are inscribed in the artifact itself and bind whoever accepts them by using the software",
+     "confidence": 0.88
+    },
+    {
+     "id": "ready_to_hand__tool_transparency",
+     "title": "Ready to hand  ↔  Tool transparency",
+     "a": "Tooling in developer practice: the editor, compiler and tests vanish into flow until a stack trace breaks them into presence",
+     "aShort": "Tooling in developer practice",
+     "b": "Heidegger's ready-to-hand (zuhanden): a tool is transparent in use and becomes an object only when it breaks",
+     "bShort": "Heidegger's ready-to-hand",
+     "rule": "The tool withdraws exactly when it works: the IDE is invisible until the build breaks, when it becomes an object of inspection — the same figure of breakdown",
+     "confidence": 0.86
+    },
+    {
+     "id": "phronesis__heuristic",
+     "title": "Phronesis  ↔  Heuristic",
+     "a": "Heuristic: a rule-of-thumb method that works well in typical cases without a guarantee of optimality (A*, greedy search)",
+     "aShort": "Heuristic",
+     "b": "Practical judgement (phronesis): know-how in particular situations, not derived from universal rules (Aristotle; Polanyi's tacit knowledge)",
+     "bShort": "Practical judgement",
+     "rule": "Heuristics encode practical judgement: they are justified not by proof but by experience of the cases, and they fail where the world ceases to resemble those cases",
      "confidence": 0.85
     }
    ]
@@ -1822,6 +2572,56 @@
      "bShort": "Compiler toolchain",
      "rule": "The compiler toolchain transforms code through IR stages; the build system transforms the project through pipeline stages — each compiler pass maps to a build step, each IR level maps to an intermediate artifact, each optimization flag maps to a pipeline configuration; both are staged transformations where each stage's output is the next stage's input",
      "confidence": 0.9
+    },
+    {
+     "id": "load_balancing__work_queue",
+     "title": "Load balancing  ↔  Work queue",
+     "a": "Work queue and scheduler: a producer-consumer queue with a worker pool — M/M/c queueing and backpressure",
+     "aShort": "Work queue and scheduler",
+     "b": "Load balancing: distributing incoming requests across servers by round robin or least connections",
+     "bShort": "Load balancing",
+     "rule": "A load balancer is a queueing server: Little's law L = lambda W governs its latency, and the scheduling policy is the discipline (FIFO, fair, priority) of the queue",
+     "confidence": 0.9
+    },
+    {
+     "id": "containerization__encapsulation",
+     "title": "Containerization  ↔  Encapsulation",
+     "a": "Encapsulation and information hiding: a module exposes a narrow interface and hides its private state (Parnas, 1972)",
+     "aShort": "Encapsulation and information hiding",
+     "b": "Containers (Docker) and process isolation: namespaces and cgroups give each service its own filesystem, network and resource limits",
+     "bShort": "Containers",
+     "rule": "A container is encapsulation at the operating-system level: the boundary hides internals, changes inside do not break the interface, and the unit of composition is the process image",
+     "confidence": 0.91
+    },
+    {
+     "id": "deployment_rollback__transaction_rollback",
+     "title": "Deployment rollback  ↔  Transaction rollback",
+     "a": "Transaction rollback: atomic state change — commit applies all, rollback returns to the previous consistent state (ACID)",
+     "aShort": "Transaction rollback",
+     "b": "Blue-green deploys and rollback: keep the previous version running so a bad release can be reverted by switching the router",
+     "bShort": "Blue-green deploys and rollback",
+     "rule": "A rollback deployment is a transaction on infrastructure: the desired state is committed atomically and the old state is kept as the rollback path until the new one is verified",
+     "confidence": 0.87
+    },
+    {
+     "id": "observability__control_theory",
+     "title": "Observability  ↔  Control theory",
+     "a": "Control theory: a system is observable when its internal state can be reconstructed from its outputs over time",
+     "aShort": "Control theory",
+     "b": "Observability: metrics, logs and distributed traces by which a system's internal state is inferred from its outputs",
+     "bShort": "Observability",
+     "rule": "Observability is control-theoretic: a system is observable when its internal state is recoverable from outputs, and distributed tracing is the implementation of that observer design",
+     "confidence": 0.89
+    },
+    {
+     "id": "rate_limiting__token_bucket",
+     "title": "Rate limiting  ↔  Token bucket",
+     "a": "Token bucket algorithm: a bucket refilled at rate r holds at most b tokens; each request consumes one — bursty traffic with an average bound",
+     "aShort": "Token bucket algorithm",
+     "b": "Rate limiting: API gateways throttle clients — token bucket, leaky bucket — to protect capacity",
+     "bShort": "Rate limiting",
+     "rule": "The rate limiter is the token bucket: capacity allows bursts of b, the refill rate enforces the average r, and requests beyond that wait or fail",
+     "confidence": 0.92
     }
    ]
   },
@@ -1931,6 +2731,56 @@
      "bShort": "Homeostasis",
      "rule": "Set point maps to desired value; sensory feedback maps to sensor reading; physiological correction maps to actuator output; negative feedback in biology and in code are the same dynamical structure — stability through error-driven correction",
      "confidence": 0.93
+    },
+    {
+     "id": "ant_foraging__ant_colony_optimization",
+     "title": "Ant foraging  ↔  Ant colony optimization",
+     "a": "Ant colony optimization: probabilistic path construction with pheromone-based positive feedback (Dorigo, 1992)",
+     "aShort": "Ant colony optimization",
+     "b": "Ant foraging: pheromone trails that evaporate and reinforce, so shortest paths emerge from local rules (Deneubourg)",
+     "bShort": "Ant foraging",
+     "rule": "ACO is the algorithmic form of the pheromone mechanism: shorter paths accumulate pheromone faster, evaporation prevents lock-in, and the colony's optimum is the fixed point of that balance",
+     "confidence": 0.93
+    },
+    {
+     "id": "waggle_dance__message_protocol",
+     "title": "Waggle dance  ↔  Message protocol",
+     "a": "Message protocol: a structured encoding — header, payload, timing — transmitted between agents",
+     "aShort": "Message protocol",
+     "b": "Honeybee waggle dance: a figure-eight run whose angle encodes direction and whose duration encodes distance to forage (von Frisch)",
+     "bShort": "Honeybee waggle dance",
+     "rule": "The waggle is a protocol with a payload: angle relative to gravity is the bearing to the sun, run duration is distance, and the decoding rules are shared by the colony",
+     "confidence": 0.85
+    },
+    {
+     "id": "slime_mould__shortest_path",
+     "title": "Slime mould  ↔  Shortest path",
+     "a": "Shortest-path algorithms (Dijkstra, flow networks): compute the minimum-cost route between nodes by relaxation",
+     "aShort": "Shortest-path algorithms",
+     "b": "Physarum slime mould: foraging networks reinforce the most efficient routes between food sources and prune redundant links (Nakagaki, 2000)",
+     "bShort": "Physarum slime mould",
+     "rule": "Physarum is analog computation: tube conductance evolves by flow reinforcement and converges on the shortest path — a biological implementation of a shortest-path solver",
+     "confidence": 0.9
+    },
+    {
+     "id": "leaf_abscission__garbage_collection",
+     "title": "Leaf abscission  ↔  Garbage collection",
+     "a": "Garbage collection: reclaim unreachable objects and free their memory after use",
+     "aShort": "Garbage collection",
+     "b": "Leaf abscission: in autumn a plant resorbs nutrients, then seals off and discards its leaves",
+     "bShort": "Leaf abscission",
+     "rule": "Abscission is a garbage collector: nutrients are moved to storage, then the leaf is cut off at the abscission zone — the plant frees a resource that is no longer productive",
+     "confidence": 0.87
+    },
+    {
+     "id": "seed_dormancy__lazy_evaluation",
+     "title": "Seed dormancy  ↔  Lazy evaluation",
+     "a": "Lazy evaluation: defer computing a value until it is demanded, then memoize the result",
+     "aShort": "Lazy evaluation",
+     "b": "Seed dormancy: seeds stay metabolically inactive for years until the right conditions trigger germination",
+     "bShort": "Seed dormancy",
+     "rule": "A dormant seed is a thunk: growth is packaged with its preconditions and not forced until the environment demands it; some seeds never germinate and unused thunks are never evaluated",
+     "confidence": 0.85
     }
    ]
   },
@@ -2040,6 +2890,56 @@
      "bShort": "Dark Age",
      "rule": "A codebase dark age IS a historical dark age: when institutional knowledge is lost (developers leave without documenting), the code becomes indecipherable; the 'lost arts' of mainframe COBOL = the 'lost arts' of Roman engineering",
      "confidence": 0.87
+    },
+    {
+     "id": "issue_tracker__chronicle",
+     "title": "Issue tracker  ↔  Chronicle",
+     "a": "Issue tracker: a chronological record of problems, decisions and fixes — the project's chronicle",
+     "aShort": "Issue tracker",
+     "b": "Chronicle and annals: a year-by-year record of events written by a contemporary — the primary source of political history",
+     "bShort": "Chronicle and annals",
+     "rule": "The issue tracker is the chronicle of the codebase: entries dated, attributed and motivated — and like medieval annals it is partial, shaped by who wrote and who survived to commit",
+     "confidence": 0.86
+    },
+    {
+     "id": "fork__schism",
+     "title": "Fork  ↔  Schism",
+     "a": "Fork: a project splits — a second repository takes the code in a different direction (Emacs/XEmacs, Unix/BSD)",
+     "aShort": "Fork",
+     "b": "Schism: a movement divides over doctrine, each faction claiming the true inheritance (the Great Schism, the Reformation)",
+     "bShort": "Schism",
+     "rule": "A fork is a schism: shared lineage, a disputed reading of the founding text (the code), and two communities that each carry the original name — the licence is the orthodoxy that decides who may keep it",
+     "confidence": 0.88
+    },
+    {
+     "id": "deprecation__institutional_sclerosis",
+     "title": "Deprecation  ↔  Institutional sclerosis",
+     "a": "Deprecation: a feature is marked obsolete but kept for compatibility until users migrate",
+     "aShort": "Deprecation",
+     "b": "Institutional sclerosis (Olson): institutions linger after their function has ended, kept alive by the cost of change",
+     "bShort": "Institutional sclerosis",
+     "rule": "Deprecated code is a lingering institution: still working, no longer maintained, kept alive by path dependency — legacy as the cost of collective change",
+     "confidence": 0.85
+    },
+    {
+     "id": "code_review__peer_review",
+     "title": "Code review  ↔  Peer review",
+     "a": "Code review: proposed changes are examined by peers before merge — approval gates the change",
+     "aShort": "Code review",
+     "b": "Scholarly peer review: claims are assessed by the community of scholars before they count as knowledge",
+     "bShort": "Scholarly peer review",
+     "rule": "Code review is peer review with a merge button: the community's gatekeeping decides what enters the canonical record, and the review thread is the surviving record of the debate",
+     "confidence": 0.87
+    },
+    {
+     "id": "release_tag__periodization",
+     "title": "Release tag  ↔  Periodization",
+     "a": "Release: a tagged version with a changelog marking a boundary (v1.0)",
+     "aShort": "Release",
+     "b": "Periodization: historians divide time into eras by a criterion (the long nineteenth century) — a convention, not a fact of nature",
+     "bShort": "Periodization",
+     "rule": "A version tag is a periodization: a boundary drawn by a community to make change legible, with the changelog as the era's characteristics — both are pragmatic cuts in a continuous process",
+     "confidence": 0.86
     }
    ]
   },
@@ -2149,6 +3049,56 @@
      "bShort": "Clinical diagnosis",
      "rule": "Debugging ≅ clinical diagnosis: both follow the hypothetico-deductive method — form a differential, gather evidence, narrow the cause, and confirm via a discriminating test; the stack trace ≅ the diagnostic workup; the root cause ≅ the underlying pathology",
      "confidence": 0.9
+    },
+    {
+     "id": "feature_flag__clinical_trial",
+     "title": "Feature flag  ↔  Clinical trial",
+     "a": "Feature flag and A/B test: a change is turned on for a subset of users and measured before full rollout",
+     "aShort": "Feature flag and A/B test",
+     "b": "Randomized controlled trial: an intervention is tested in a treated group against a control before adoption",
+     "bShort": "Randomized controlled trial",
+     "rule": "A gradual rollout is a trial: randomization and staged exposure let the effect be measured before the whole population is exposed — the logic of a phase III study",
+     "confidence": 0.88
+    },
+    {
+     "id": "circuit_breaker__withdrawal_reflex",
+     "title": "Circuit breaker  ↔  Withdrawal reflex",
+     "a": "Circuit breaker: after repeated failures, calls to a failing service short-circuit to a fallback — the system stops hammering",
+     "aShort": "Circuit breaker",
+     "b": "Nociceptive withdrawal reflex: a protective reflex arc withdraws the body from a painful stimulus before the signal reaches consciousness",
+     "bShort": "Nociceptive withdrawal reflex",
+     "rule": "The breaker is a reflex arc: a local sensor trips the path shut without deliberation, protecting the whole by isolating the failing part — and like chronic pain, a stuck-open breaker is its own disease",
+     "confidence": 0.87
+    },
+    {
+     "id": "health_check__heartbeat",
+     "title": "Health check  ↔  Heartbeat",
+     "a": "Health check and heartbeat: a periodic ping that marks a service alive or dead — liveness probes",
+     "aShort": "Health check and heartbeat",
+     "b": "Vital signs: the rhythm of the heartbeat as the sign of life — a pulse check is the first examination",
+     "bShort": "Vital signs",
+     "rule": "The heartbeat is nature's health check: a periodic signal whose absence triggers failover and whose rate is the system's load indicator",
+     "confidence": 0.88
+    },
+    {
+     "id": "redundancy__paired_organs",
+     "title": "Redundancy  ↔  Paired organs",
+     "a": "Redundancy (RAID, replicated servers): duplicate components so one failure does not lose the service",
+     "aShort": "Redundancy",
+     "b": "Paired organs (kidneys, lungs, cerebral hemispheres): duplicate capacity providing reserve after injury",
+     "bShort": "Paired organs",
+     "rule": "RAID is the engineering of paired organs: duplicated capacity masks single failure, and the rebuild cycle mirrors compensatory hypertrophy of the remaining kidney",
+     "confidence": 0.85
+    },
+    {
+     "id": "sandbox__quarantine",
+     "title": "Sandbox  ↔  Quarantine",
+     "a": "Sandboxing: running untrusted code in an isolated environment with restricted access",
+     "aShort": "Sandboxing",
+     "b": "Quarantine and isolation: separating an infectious case for a period to prevent transmission",
+     "bShort": "Quarantine and isolation",
+     "rule": "A sandbox is quarantine for code: the untrusted process is kept apart, its capabilities limited, and it is released only after a clean bill of health",
+     "confidence": 0.86
     }
    ]
   }
@@ -2165,6 +3115,11 @@
    "Voice-leading space",
    "Musical composition",
    "Tonal hierarchy",
+   "Twelve-tone serialism",
+   "Euclidean rhythms",
+   "Schenkerian structural levels",
+   "Tonal closure",
+   "Transposition T_k",
    "Pitch intervals",
    "Voice-leading hierarchy",
    "Musical phrasing",
@@ -2175,6 +3130,11 @@
    "Musical semiotics",
    "Musical figures",
    "Interval vectors",
+   "Tonal anchoring",
+   "Deceptive cadence",
+   "Implied harmony",
+   "Musical idiom",
+   "Arrangement and transcription",
    "Melodic ornamentation",
    "Ostinato",
    "Long-form phrasing",
@@ -2185,6 +3145,11 @@
    "Pulse and beat",
    "Golden ratio in musical proportion",
    "Harmonic progression and tension-release",
+   "Polyrhythm and hocket",
+   "Theme and variations",
+   "Rhythmic entrainment",
+   "Motif",
+   "Polyphonic texture",
    "Fugue",
    "Polyphonic motet",
    "Program music",
@@ -2194,6 +3159,11 @@
    "Mechanical rhythm and ostinato",
    "Serialism",
    "Gregorian chant modal system",
+   "Music printing",
+   "Chorale",
+   "Musical creolization",
+   "Diasporic music",
+   "The recording era",
    "Tonal harmony",
    "Classical/Romantic duality",
    "Melodic drive",
@@ -2203,6 +3173,11 @@
    "Variation form",
    "Improvisation",
    "Continuous variation and development",
+   "Performance",
+   "The popular song",
+   "Rhythm and metre",
+   "Counterpoint",
+   "Musical flow",
    "Code",
    "Digital audio encoding",
    "Canon and fugue form",
@@ -2212,7 +3187,9 @@
    "Stochastic / computer composition",
    "Audio signal flow / chaining",
    "Generative music algorithms",
-   "Orchestration and arrangement"
+   "Orchestration and arrangement",
+   "Orchestration economy",
+   "Reharmonization"
   ],
   "mathematica": [
    "Cyclic group Z_n under addition mod n",
@@ -2225,6 +3202,11 @@
    "Complete graph K_n",
    "Category C",
    "Topological space",
+   "Symmetric group S12",
+   "Euclidean algorithm",
+   "Rooted tree",
+   "Idempotent map",
+   "Automorphism",
    "Gödel's incompleteness theorems",
    "Zermelo-Fraenkel set theory",
    "Group theory",
@@ -2234,6 +3216,11 @@
    "Cantor's transfinite set theory",
    "Game theory",
    "Fractal geometry",
+   "Kolmogorov complexity K(s)",
+   "Invariant",
+   "Proof by contradiction",
+   "Continuous function",
+   "Decision theory",
    "Recursive sequence F_n = F_{n-1} + F_{n-2}…",
    "Conic sections",
    "Knot theory and DNA topology",
@@ -2242,6 +3229,11 @@
    "Graph theory",
    "Representation theory of SU(2)",
    "Differential equations",
+   "Golden angle",
+   "Gradient ascent and stochastic optimization",
+   "Hexagonal tiling",
+   "Network flow",
+   "Non-transitive game",
    "Boolean algebra",
    "Finite state machine",
    "Weighted graph G=(V,E,w)",
@@ -2251,13 +3243,23 @@
    "Algebraic coding theory",
    "Number theory",
    "Fourier analysis",
+   "Hash function",
+   "Trapdoor one-way function",
+   "Byzantine agreement problem",
+   "Relational algebra and set theory",
+   "Projective geometry",
    "Turing machine",
    "λ-calculus",
    "Type theory",
    "Recursive function theory",
    "Automata theory",
    "Computational complexity theory",
-   "Set theory"
+   "Set theory",
+   "Halting problem",
+   "Knaster-Tarski fixed point theorem",
+   "Graph colouring",
+   "Partial order",
+   "Linear logic"
   ],
   "historia": [
    "Dialectical historical process",
@@ -2270,6 +3272,11 @@
    "Foucault's genealogy",
    "Marx's historical materialism",
    "Collingwood's re-enactment",
+   "Kuhn's paradigm shift",
+   "Annales longue duree",
+   "Whig historiography",
+   "The printing revolution",
+   "Atlantic revolutions",
    "Baroque era",
    "Renaissance",
    "Enlightenment",
@@ -2280,6 +3287,11 @@
    "Industrial Revolution",
    "Cold War",
    "Ancient Greek modal theory and its…",
+   "Printing press",
+   "The Protestant Reformation",
+   "Colonial exchange",
+   "Diaspora and migration",
+   "Mass media in the twentieth century",
    "Historical record",
    "Archival preservation",
    "Archaeological strata",
@@ -2287,7 +3299,12 @@
    "Scientific revolution",
    "Oral tradition",
    "Manuscript",
-   "Dark Age"
+   "Dark Age",
+   "Chronicle and annals",
+   "Schism",
+   "Institutional sclerosis",
+   "Scholarly peer review",
+   "Periodization"
   ],
   "natura": [
    "Fibonacci spirals in sunflower seed heads",
@@ -2300,6 +3317,11 @@
    "Biological neural networks",
    "Quantum spin of elementary particles",
    "Predator-prey population cycles",
+   "Phyllotaxis",
+   "Bacterial chemotaxis",
+   "Honeycomb cells",
+   "Leaf venation",
+   "Side-blotched lizards",
    "Birdsong",
    "Cricket stridulation",
    "Humpback whale song",
@@ -2310,6 +3332,11 @@
    "Cardiac rhythm",
    "Fibonacci numbers in flower petals and…",
    "Tectonic plate motion",
+   "Cicada and katydid choruses",
+   "Ecological succession",
+   "Firefly synchrony",
+   "Dolphin signature whistles",
+   "Braided river",
    "Ecological balance",
    "Mycelial networks",
    "River branching",
@@ -2320,6 +3347,11 @@
    "Self-replicating fractals",
    "Error correction in nature",
    "Regenerative growth in plants",
+   "Natural selection",
+   "Wildfire",
+   "Firebreak",
+   "Wetland",
+   "Seed bank",
    "Natural selection and evolution",
    "Biological brain and neural networks",
    "Biological growth and pattern formation",
@@ -2329,7 +3361,12 @@
    "Protein folding",
    "Natural texture generation",
    "Phylogenetic tree",
-   "Homeostasis"
+   "Homeostasis",
+   "Ant foraging",
+   "Honeybee waggle dance",
+   "Physarum slime mould",
+   "Leaf abscission",
+   "Seed dormancy"
   ],
   "lingua": [
    "Phonology",
@@ -2342,6 +3379,11 @@
    "Semiotics",
    "Rhetorical figures",
    "Distinctive features",
+   "Deixis",
+   "Garden-path sentence",
+   "Ellipsis",
+   "Speech community",
+   "Translation",
    "Speech act theory",
    "Saussure signifier/signified",
    "Semantic indeterminacy",
@@ -2350,6 +3392,10 @@
    "Whorf-Sapir linguistic relativity",
    "Logical pragmatics",
    "Discourse ethics",
+   "Proper names and referring expressions",
+   "Pragmatic inference",
+   "Syntax and semantics",
+   "Innate ideas",
    "Formal grammar",
    "Syntactic derivation tree",
    "Natural language semantics",
@@ -2359,7 +3405,12 @@
    "Morphology / word formation",
    "Rhetoric / persuasion",
    "Linguistic corpus",
-   "Linguistic dialect"
+   "Linguistic dialect",
+   "Anaphora",
+   "Semantic change",
+   "Code-switching",
+   "Orthography",
+   "Etymology"
   ],
   "philosophia": [
    "Epistemological limits",
@@ -2372,6 +3423,11 @@
    "Metaphysical infinity",
    "Ethics",
    "Hermeneutic circle",
+   "Ockham's razor",
+   "Substance",
+   "Socratic elenchus",
+   "Zeno's paradoxes of motion and Aristotle's…",
+   "Phronesis",
    "Hegelian dialectic",
    "Cyclical philosophy of history",
    "Organic philosophy",
@@ -2382,6 +3438,11 @@
    "Archaeological epistemology",
    "Dialectical materialism",
    "Phenomenology of understanding",
+   "Epistemic rupture",
+   "Structural ontology",
+   "Presentism",
+   "Habermas's public sphere",
+   "Natural rights and social contract theory",
    "Wittgenstein language games",
    "Platonic forms",
    "Derrida différance",
@@ -2392,6 +3453,11 @@
    "Epistemic relativism",
    "Grice implicature",
    "Habermas communicative rationality",
+   "Kripke's rigid designation",
+   "Metaphor",
+   "Searle's Chinese room",
+   "Universal Grammar",
+   "Indexicality",
    "Pythagorean harmony of the spheres",
    "Nietzsche's Apollonian/Dionysian duality",
    "Schopenhauer's Will",
@@ -2402,13 +3468,22 @@
    "Buddhist doctrine of impermanence",
    "Existentialist freedom",
    "Heraclitus",
+   "Gadamer's play",
+   "Adorno's culture industry",
+   "Bergson's duree",
+   "Leibniz's pre-established harmony",
+   "Whitehead's process philosophy",
    "Formal logic and Aristotelian syllogism",
    "Epistemology",
    "Ethics and moral philosophy",
    "Phenomenology",
    "Determinism and the problem of free will",
    "Teleology",
-   "Axiology"
+   "Axiology",
+   "Empiricism",
+   "Social contract",
+   "Heidegger's ready-to-hand",
+   "Practical judgement"
   ],
   "technologia": [
    "Digital circuits",
@@ -2421,6 +3496,11 @@
    "Error-correcting codes",
    "Cryptography",
    "Digital signal processing",
+   "Content-addressed storage and cryptographic…",
+   "Public-key cryptography",
+   "Distributed consensus",
+   "Relational database",
+   "Camera calibration and computer vision",
    "Hardware interface/spec",
    "Firmware",
    "Network protocol specification",
@@ -2430,7 +3510,12 @@
    "Cryptographic algorithms",
    "UI framework",
    "Version control concepts",
-   "Compiler toolchain"
+   "Compiler toolchain",
+   "Load balancing",
+   "Containers",
+   "Blue-green deploys and rollback",
+   "Observability",
+   "Rate limiting"
   ],
   "medicina": [
    "Immune system",
@@ -2443,6 +3528,11 @@
    "Viral replication",
    "DNA repair",
    "Stem cells",
+   "Antibiotic resistance",
+   "Acute inflammation",
+   "Herd immunity",
+   "Renal glomerulus",
+   "Immunological memory",
    "Immune response",
    "Apoptosis",
    "Blood typing and tissue matching",
@@ -2450,7 +3540,12 @@
    "Protein folding motifs",
    "Neural refractory period",
    "Immune memory",
-   "Clinical diagnosis"
+   "Clinical diagnosis",
+   "Randomized controlled trial",
+   "Nociceptive withdrawal reflex",
+   "Vital signs",
+   "Paired organs",
+   "Quarantine and isolation"
   ],
   "coda": [
    "Algorithm",
@@ -2463,6 +3558,11 @@
    "Control flow",
    "Big-O analysis",
    "Set/dict/collection types",
+   "Undecidability in practice",
+   "Fixed-point iteration in dataflow analysis",
+   "Register allocation",
+   "Build dependency graph",
+   "Affine and ownership types",
    "Algorithmic composition",
    "MIDI protocol encoding",
    "Recursive code structure",
@@ -2473,6 +3573,11 @@
    "Dataflow programming",
    "Markov chains",
    "Code abstraction and encapsulation",
+   "Concurrent processes",
+   "Version control history",
+   "Lossy compression",
+   "Interpreter",
+   "Refactoring",
    "Parser implementation",
    "AST/parse tree",
    "Type system / contracts",
@@ -2483,6 +3588,11 @@
    "Documentation / comments",
    "ML training data",
    "Programming paradigm",
+   "Variable binding and scope",
+   "API deprecation",
+   "Multiparadigm languages",
+   "Style conventions",
+   "Version history and git blame",
    "Boolean code and conditional logic",
    "Data model and schema design",
    "Machine learning",
@@ -2493,6 +3603,11 @@
    "Software design patterns",
    "Code quality metrics",
    "Virtual worlds and simulation",
+   "Reading unfamiliar code",
+   "Test-driven development",
+   "Open-source licence",
+   "Tooling in developer practice",
+   "Heuristic",
    "Software API",
    "Embedded code",
    "Network programming/sockets",
@@ -2503,6 +3618,11 @@
    "Frontend code/React",
    "Git internals/implementation",
    "Build systems/CI-CD",
+   "Work queue and scheduler",
+   "Encapsulation and information hiding",
+   "Transaction rollback",
+   "Control theory",
+   "Token bucket algorithm",
    "Genetic algorithm",
    "Artificial neural network",
    "Cellular automaton",
@@ -2513,6 +3633,11 @@
    "Perlin noise code",
    "Class hierarchy and inheritance",
    "Feedback control loops in code",
+   "Ant colony optimization",
+   "Message protocol",
+   "Shortest-path algorithms",
+   "Garbage collection",
+   "Lazy evaluation",
    "Version control",
    "Digital preservation",
    "Software stack layers",
@@ -2523,20 +3648,29 @@
    "Documentation",
    "Source code",
    "Technological gap",
+   "Issue tracker",
+   "Fork",
+   "Deprecation",
+   "Code review",
+   "Release",
    "Exception handling",
-   "Garbage collection",
    "Type system",
    "Recursion",
    "Compiler optimization",
    "Design patterns",
    "Concurrency locking",
    "Caching and memoization",
-   "Debugging and tracing"
+   "Debugging and tracing",
+   "Feature flag and A/B test",
+   "Circuit breaker",
+   "Health check and heartbeat",
+   "Redundancy",
+   "Sandboxing"
   ]
  },
  "stats": {
   "pairs": 19,
-  "isomorphisms": 190
+  "isomorphisms": 285
  }
 };
 });

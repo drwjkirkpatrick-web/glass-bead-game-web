@@ -4,15 +4,15 @@ const assert = require('node:assert/strict');
 const CAT = require('../js/catalog.js');
 const E = require('../js/engine.js');
 
-test('catalog: 19 pairs × 10 isomorphisms = 190', () => {
+test('catalog: 19 pairs × 15 isomorphisms = 285', () => {
   assert.equal(CAT.pairs.length, 19);
-  assert.equal(CAT.stats.isomorphisms, 190);
+  assert.equal(CAT.stats.isomorphisms, 285);
   let total = 0;
   for (const p of CAT.pairs) {
-    assert.equal(p.isos.length, 10, p.slug);
+    assert.equal(p.isos.length, 15, p.slug);
     total += p.isos.length;
   }
-  assert.equal(total, 190);
+  assert.equal(total, 285);
 });
 
 test('catalog: every isomorphism is complete', () => {
@@ -201,5 +201,48 @@ test('every pair transforms cleanly with a neutral property', () => {
     assert.equal(r.destDomain, p.b);
     assert.ok(r.hops[0].pipeline.steps.length === 6);
     assert.ok(r.resonance.length > 30);
+  }
+});
+
+test('catalog: all 285 isomorphism ids are unique', () => {
+  const ids = new Set();
+  for (const p of CAT.pairs) for (const iso of p.isos) ids.add(iso.id);
+  assert.equal(ids.size, 285);
+});
+
+test('new moves: matching reaches the added isomorphisms', () => {
+  const cases = [
+    ['mathematica', 'coda', 'Halting problem', 'no algorithm can decide whether a program halts', 'halting_problem__undecidability'],
+    ['musica', 'mathematica', 'Euclidean rhythms', 'distributing onsets by greatest common divisor', 'euclidean_algorithm__euclidean_rhythm'],
+    ['natura', 'musica', 'Firefly synchrony', 'coupled oscillators locking in phase', 'firefly_synchrony__phase_locking'],
+    ['medicina', 'natura', 'Antibiotic resistance', 'natural selection under drug pressure', 'antibiotic_resistance__natural_selection'],
+    ['coda', 'historia', 'Fork', 'a schism in the community', 'fork__schism']
+  ];
+  for (const [from, to, concept, prop, expected] of cases) {
+    const pair = E.pairFor(from, to);
+    const ranked = E.matchIsos(pair, concept, prop);
+    assert.equal(ranked[0].iso.id, expected, `${from}→${to}: ${concept}`);
+  }
+});
+
+test('new moves: a new isomorphism runs the full pipeline end to end', () => {
+  const r = E.transform({
+    originLabel: 'Halting problem',
+    fromDomain: 'mathematica',
+    toDomain: 'coda',
+    property: 'no algorithm can decide whether a program halts'
+  });
+  assert.equal(r.hops[0].iso.id, 'halting_problem__undecidability');
+  assert.equal(r.destLabel, 'Undecidability in practice');
+  assert.equal(r.hops[0].pipeline.steps.length, 6);
+  assert.ok(r.confidence > 0.8 && r.confidence <= 0.99);
+  assert.ok(r.resonance.includes('Halting problem'));
+});
+
+test('new moves: every pathway exposes the full fifteen in its codex', () => {
+  for (const p of CAT.pairs) {
+    assert.equal(p.isos.length, 15, p.slug);
+    const confidences = p.isos.map((i) => i.confidence);
+    assert.ok(confidences.every((c) => c >= 0.85 && c <= 0.99), p.slug + ' confidences');
   }
 });

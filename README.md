@@ -39,6 +39,8 @@ Beads are glass spheres coloured by discipline; threads of light connect them; t
 4. **Perform the transformation.** The engine ranks the pathway's ten isomorphisms against your words, shows the best three, and opens the six-stage pipeline for the one you choose. Keep revising until the correspondence rings true.
 5. **Commit the bead.** The resonance sentence is generated for you; edit it if you like. The move is scored, the bead takes its place on the wheel, and the thread continues — or branch from any earlier bead by clicking it.
 
+The **Ladder** at the foot of the left panel shows where you stand and what the next rank requires. The **Codex** holds every pathway and all 285 isomorphisms — searchable; one click sends a pathway to your desk. Shortcuts: `/` opens the Codex, `?` opens the guide, `Esc` closes a dialog.
+
 ### Scoring (per move, 1–10)
 
 | Dimension | Weight | What moves it |
@@ -67,7 +69,7 @@ Hesse's Joseph Knecht rose to Magister Ludi and then left Castalia, because a Ga
 
 ## The transformations
 
-**All 19 domain-pair transformers and all 190 isomorphisms** from [glass-bead-game-v26](https://github.com/drwjkirkpatrick-web/glass-bead-game-v26) live here client-side, extracted into `js/catalog.js` by `tools/extract_catalog.py`.
+**All 19 domain-pair transformers and all 285 isomorphisms** from [glass-bead-game-v26](https://github.com/drwjkirkpatrick-web/glass-bead-game-v26) live here client-side, extracted into `js/catalog.js` by `tools/extract_catalog.py`.
 
 **The Eleven — original Castalian pathways**
 `math ↔ music` · `math ↔ philosophy` · `music ↔ language` · `history ↔ philosophy` · `nature ↔ math` · `philosophy ↔ language` · `nature ↔ music` · `technology ↔ math` · `medicine ↔ nature` · `history ↔ music` · `philosophy ↔ music`
@@ -75,7 +77,7 @@ Hesse's Joseph Knecht rose to Magister Ludi and then left Castalia, because a Ga
 **The Coda Eight — code joined to every discipline**
 `code ↔ math` · `code ↔ music` · `code ↔ language` · `code ↔ philosophy` · `code ↔ technology` · `code ↔ nature` · `code ↔ history` · `code ↔ medicine`
 
-Each pathway carries ten isomorphisms, and each isomorphism carries both sides' definitions plus the formal rule that relates them:
+Each pathway carries fifteen isomorphisms — the original ten plus five new moves — and each isomorphism carries both sides' definitions plus the formal rule that relates them:
 
 > **Cyclic group ↔ Circle of fifths** — `Z₁₂ ≅ (interval class 7) under transposition; the generator g=7 generates the full group since gcd(7,12)=1`
 
@@ -108,10 +110,10 @@ Dependency-free, deterministic, and tested:
 ### Tests
 
 ```bash
-npm test          # node --test tests/engine.test.cjs — 18 tests
+npm test          # node --test tests/engine.test.cjs — 22 tests
 ```
 
-Covers catalog integrity (19 × 10), reachability of all domain pairs, matching, pipeline structure and geometric confidence, reversibility, multi-hop routes, forced candidates, scoring bounds, rank thresholds, and a clean transformation for every one of the 19 pathways.
+Covers catalog integrity (19 × 15), unique ids, reachability of all domain pairs, matching (including the new moves), pipeline structure and geometric confidence, reversibility, multi-hop routes, forced candidates, scoring bounds, rank thresholds, and a clean transformation for every one of the 19 pathways.
 
 ---
 
@@ -121,7 +123,7 @@ Covers catalog integrity (19 × 10), reachability of all domain pairs, matching,
 index.html                 one page — header, board, move desk, modals
 css/app.css                obsidian / ivory / gold design system
 fonts.css                  self-hosted variable fonts (Cormorant Garamond, Inter)
-js/catalog.js              generated: 9 domains, 19 pathways, 190 isomorphisms
+js/catalog.js              generated: 9 domains, 19 pathways, 285 isomorphisms
 js/engine.js               matching · 6-stage pipeline · pathways · scoring · ranks
 js/app.js                  SVG board, move desk, pipeline drawer, codex, intro, seal
 tests/engine.test.cjs      node:test suite

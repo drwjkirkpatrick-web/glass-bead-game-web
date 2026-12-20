@@ -156,7 +156,8 @@ def main() -> None:
         })
 
     assert len(pairs) == 19, len(pairs)
-    assert total == 190, total
+    assert total == 285, total
+    assert all(len(p["isos"]) == 15 for p in pairs), "every pathway must carry 15 isomorphisms"
 
     catalog = {
         "version": "1.0.0",

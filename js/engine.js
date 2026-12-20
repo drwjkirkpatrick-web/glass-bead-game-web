@@ -1,7 +1,7 @@
 /*
  * The Glass Bead Game — transformation engine
  * Ported and extended from glass-bead-game-v26:
- *   - 19 domain-pair transformers, 190 isomorphisms (catalog.js)
+ *   - 19 domain-pair transformers, 285 isomorphisms (catalog.js)
  *   - keyword-scored isomorphism matching (origin concept + structural property)
  *   - full 6-stage pipeline: PARSE → TAG → MAP → PROJECT → COMPOSE → VERIFY
  *   - pathway selector: direct + multi-hop routing through the domain graph
@@ -166,7 +166,7 @@
 
   // ────────────────────────────── isomorphism matching ──────────────────────────────
   /**
-   * Rank the 10 isomorphisms of a pair for a given origin concept + property.
+   * Rank the 15 isomorphisms of a pair for a given origin concept + property.
    * Mirrors glass-bead-game-v26 scoring: concept words ×2, property words ×3,
    * +5 when the origin concept appears verbatim. Deterministic.
    */

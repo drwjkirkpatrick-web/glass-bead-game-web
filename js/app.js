@@ -29,15 +29,15 @@
 
   // Curated opening motifs per discipline (labels exist in the catalog)
   const SEED_LABELS = {
-    musica: ['Circle of fifths', "Bach's Canon per tonos", 'Overtone series', 'Voice-leading space'],
-    mathematica: ['Möbius strip', 'Recursive function f(n)', 'Fractal geometry', 'Eigenvalue λ of operator L'],
-    historia: ["Vico's corsi e ricorsi", 'Dialectical historical process', "Spengler's morphology of cultures", "Foucault's genealogy"],
-    natura: ['Spider web geometry', 'DNA double helix', 'Crystal lattice symmetry', 'Birdsong'],
-    lingua: ['Syntax tree', 'Poetic meter', 'Semiotics', 'Phonology'],
-    philosophia: ['Epistemological limits', 'Hegelian dialectical synthesis', 'Hermeneutic circle', 'Metaphysical infinity'],
-    technologia: ['Digital circuits', 'Cryptography', 'Compilers', 'Machine learning'],
-    medicina: ['Immune system', 'Circadian rhythm', 'Homeostasis', 'Apoptosis'],
-    coda: ['Algorithm', 'Recursion in code', 'Functional programming', 'Regex/pattern matching engines']
+    musica: ['Circle of fifths', "Bach's Canon per tonos", 'Overtone series', 'Voice-leading space', 'Twelve-tone serialism', 'Counterpoint'],
+    mathematica: ['Möbius strip', 'Recursive function f(n)', 'Fractal geometry', 'Eigenvalue λ of operator L', 'Kolmogorov complexity K(s)', 'Halting problem'],
+    historia: ["Vico's corsi e ricorsi", 'Dialectical historical process', "Spengler's morphology of cultures", "Foucault's genealogy", "Kuhn's paradigm shift", 'The printing revolution'],
+    natura: ['Spider web geometry', 'DNA double helix', 'Crystal lattice symmetry', 'Birdsong', 'Firefly synchrony', 'Honeybee waggle dance'],
+    lingua: ['Syntax tree', 'Poetic meter', 'Semiotics', 'Phonology', 'Deixis', 'Garden-path sentence'],
+    philosophia: ['Epistemological limits', 'Hegelian dialectical synthesis', 'Hermeneutic circle', 'Metaphysical infinity', "Ockham's razor", "Searle's Chinese room"],
+    technologia: ['Digital circuits', 'Cryptography', 'Compilers', 'Machine learning', 'Public-key cryptography', 'Rate limiting'],
+    medicina: ['Immune system', 'Circadian rhythm', 'Homeostasis', 'Apoptosis', 'Antibiotic resistance', 'Herd immunity'],
+    coda: ['Algorithm', 'Recursion in code', 'Functional programming', 'Regex/pattern matching engines', 'Garbage collection', 'Circuit breaker']
   };
 
   // Concept index: every catalog side → {label, text, domain}
@@ -214,8 +214,28 @@
     wrap.appendChild(t);
     setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 340); }, 3400);
   }
-  function openModal(id) { const m = document.getElementById(id); if (m) m.classList.add('open'); }
-  function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.remove('open'); }
+  let lastFocus = null;
+  function focusFirstIn(modal) {
+    const target = modal.querySelector('[data-autofocus]') || modal.querySelector('.modal-x') ||
+      modal.querySelector('button, input, textarea, [tabindex]');
+    if (target) { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }
+  }
+  function openModal(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    if (!m.classList.contains('open')) lastFocus = document.activeElement;
+    m.classList.add('open');
+    setTimeout(() => { if (m.classList.contains('open')) focusFirstIn(m); }, 40);
+  }
+  function closeModal(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.remove('open');
+    if (lastFocus && document.contains(lastFocus) && typeof lastFocus.focus === 'function') {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+    lastFocus = null;
+  }
 
   const tip = $('#tip');
   function showTip(html, evt) { tip.innerHTML = html; tip.hidden = false; moveTip(evt); }
@@ -236,6 +256,22 @@
     $('#stat-score').textContent = state.totalScore.toFixed(2);
     $('#stat-moves').textContent = String(state.moves.length);
     $('#stat-rank').textContent = E.ranks[state.rankIndex].name;
+
+    // rank progress: a thin gold line along the foot of the top bar
+    const n = state.moves.length;
+    const avg = n ? state.totalScore / n : 0;
+    const next = E.ranks[state.rankIndex + 1];
+    const line = $('#rank-line');
+    const rankEl = $('#stat-rank');
+    if (next) {
+      const pct = (Math.min(n / next.minMoves, 1) * 0.5 + Math.min(avg / next.minAvg, 1) * 0.5) * 100;
+      line.style.width = (n === 0 ? 0 : Math.max(3, Math.round(pct))) + '%';
+      rankEl.title = next.name + ' requires ' + next.minMoves + ' moves at an average of ' +
+        next.minAvg.toFixed(1) + ' — you have ' + n + ' at ' + avg.toFixed(2) + '.';
+    } else {
+      line.style.width = '100%';
+      rankEl.title = 'The highest seat in Castalia.';
+    }
   }
 
   function renderDomains() {
@@ -253,6 +289,8 @@
   function renderThread() {
     const list = $('#thread-list');
     const empty = $('#thread-empty');
+    const eyebrow = $('#thread-eyebrow');
+    if (eyebrow) eyebrow.textContent = state.moves.length ? 'The Thread · ' + state.moves.length : 'The Thread';
     if (!state.moves.length) {
       list.innerHTML = '';
       empty.hidden = false;
@@ -269,6 +307,35 @@
     }).join('');
   }
 
+  function renderLadder() {
+    const el = $('#ladder');
+    if (!el) return;
+    const n = state.moves.length;
+    const avg = n ? state.totalScore / n : 0;
+    const rows = E.ranks.map((r, i) => {
+      const cls = i < state.rankIndex ? 'done' : i === state.rankIndex ? 'now' : '';
+      const req = i === 0 ? '—' : r.minMoves + ' · ' + r.minAvg.toFixed(1);
+      return '<li class="ladder-row ' + cls + '"><span class="ladder-pip"></span>' +
+        '<span class="ladder-name">' + esc(r.name) + '</span>' +
+        '<span class="ladder-req" title="moves · average required">' + req + '</span></li>';
+    }).join('');
+    const next = E.ranks[state.rankIndex + 1];
+    let note;
+    if (next) {
+      const needMoves = Math.max(0, next.minMoves - n);
+      const needAvg = Math.max(0, next.minAvg - avg);
+      const bits = [];
+      if (needMoves) bits.push(needMoves + ' more move' + (needMoves > 1 ? 's' : ''));
+      if (needAvg > 0) bits.push('average ' + avg.toFixed(2) + ' → ' + next.minAvg.toFixed(1));
+      if (n === 0) note = next.minMoves + ' moves at an average of ' + next.minAvg.toFixed(1) + ' to ' + next.name + '.';
+      else note = bits.length ? bits.join(' · ') + ' to ' + next.name : next.name + ' is within reach.';
+    } else {
+      note = 'The highest seat in Castalia.';
+    }
+    if (state.totalScore > 0) note = state.totalScore.toFixed(2) + ' points · ' + note;
+    el.innerHTML = rows + '<li class="ladder-note">' + esc(note) + '</li>';
+  }
+
   // ────────────────────────────── rendering: board ──────────────────────────────
   function buildDefs(svg) {
     const defs = svgEl('defs');
@@ -280,6 +347,12 @@
       g.appendChild(svgEl('stop', { offset: '0.74', 'stop-color': c }));
       g.appendChild(svgEl('stop', { offset: '1', 'stop-color': '#07090e' }));
       defs.appendChild(g);
+
+      const au = svgEl('radialGradient', { id: 'aura-' + id, cx: '50%', cy: '50%', r: '50%' });
+      au.appendChild(svgEl('stop', { offset: '0', 'stop-color': c, 'stop-opacity': '0.17' }));
+      au.appendChild(svgEl('stop', { offset: '0.55', 'stop-color': c, 'stop-opacity': '0.05' }));
+      au.appendChild(svgEl('stop', { offset: '1', 'stop-color': c, 'stop-opacity': '0' }));
+      defs.appendChild(au);
     });
     svg.appendChild(defs);
     return defs;
@@ -300,6 +373,14 @@
     }
     svg.appendChild(stars);
 
+    // soft auras beneath each station
+    const auras = svgEl('g', { 'pointer-events': 'none' });
+    DOMAIN_IDS.forEach((id) => {
+      const A = ANCHORS[id];
+      auras.appendChild(svgEl('circle', { cx: A.x.toFixed(1), cy: A.y.toFixed(1), r: 122, fill: 'url(#aura-' + id + ')' }));
+    });
+    svg.appendChild(auras);
+
     // wheel geometry
     const wheel = svgEl('g', { fill: 'none' });
     wheel.appendChild(svgEl('ellipse', { cx: CX, cy: CY, rx: RX, ry: RY, stroke: 'rgba(214,190,138,0.13)', 'stroke-width': 1, 'stroke-dasharray': '2 8' }));
@@ -309,14 +390,19 @@
       const A = ANCHORS[id];
       wheel.appendChild(svgEl('line', { x1: CX, y1: CY, x2: A.x.toFixed(1), y2: A.y.toFixed(1), stroke: 'rgba(214,190,138,0.07)', 'stroke-width': 1 }));
     });
-    // centre rosette
+    // centre rosette — a nine-pointed star within two rings
     const ros = svgEl('g', { transform: 'translate(' + CX + ',' + CY + ')' });
     ros.appendChild(svgEl('circle', { r: 27, fill: 'none', stroke: 'rgba(214,190,138,0.16)', 'stroke-width': 1 }));
-    ros.appendChild(svgEl('circle', { r: 3.4, fill: 'rgba(201,164,92,0.55)' }));
-    for (let i = 0; i < 9; i++) {
-      const a = (-90 + i * 40) * Math.PI / 180;
-      ros.appendChild(svgEl('line', { x1: Math.cos(a) * 8, y1: Math.sin(a) * 8, x2: Math.cos(a) * 23, y2: Math.sin(a) * 23, stroke: 'rgba(214,190,138,0.22)', 'stroke-width': 1 }));
+    ros.appendChild(svgEl('circle', { r: 9, fill: 'none', stroke: 'rgba(214,190,138,0.10)', 'stroke-width': 1 }));
+    let starD = '';
+    for (let i = 0; i < 18; i++) {
+      const rad = i % 2 === 0 ? 24 : 10;
+      const a = (-90 + i * 20) * Math.PI / 180;
+      starD += (i === 0 ? 'M ' : ' L ') + (Math.cos(a) * rad).toFixed(1) + ' ' + (Math.sin(a) * rad).toFixed(1);
     }
+    starD += ' Z';
+    ros.appendChild(svgEl('path', { d: starD, fill: 'none', stroke: 'rgba(214,190,138,0.22)', 'stroke-width': 0.9 }));
+    ros.appendChild(svgEl('circle', { r: 2.6, fill: 'rgba(201,164,92,0.6)' }));
     svg.appendChild(wheel);
     svg.appendChild(ros);
 
@@ -371,9 +457,10 @@
       const cls = 'anchor' + (ui.focusDomain === id ? ' focus' : '') +
         (ui.phase === 'idle' && ui.destDomain === id ? ' target' : '');
       const g = svgEl('g', { class: cls, transform: 'translate(' + A.x.toFixed(1) + ',' + A.y.toFixed(1) + ')' });
-      g.appendChild(svgEl('circle', { class: 'anchor-target', r: 34, stroke: d.color }));
-      g.appendChild(svgEl('circle', { class: 'anchor-disc', r: 27, stroke: hexA(d.color, 0.42) }));
-      g.appendChild(svgEl('text', { class: 'anchor-glyph', fill: d.color }, d.glyph));
+      g.appendChild(svgEl('circle', { class: 'anchor-target', r: 38, stroke: d.color }));
+      g.appendChild(svgEl('circle', { class: 'anchor-disc', r: 30, stroke: hexA(d.color, 0.42) }));
+      g.appendChild(svgEl('text', { class: 'anchor-glyph', y: '3', fill: d.color }, d.glyph));
+      g.appendChild(svgEl('text', { class: 'anchor-name', y: '17', fill: d.color }, d.latin.toUpperCase()));
       g.addEventListener('mouseenter', (evt) => {
         showTip('<span class="tip-k">' + esc(d.keeper) + '</span><span class="tip-t">' + esc(d.latin) + ' — ' + esc(d.name) + '</span>' +
           '<span class="tip-d">Click to open the Codex at this discipline.</span>', evt);
@@ -402,6 +489,7 @@
       g.appendChild(svgEl('circle', { class: 'ring-sel', r: 21 }));
       g.appendChild(svgEl('circle', { class: 'bead', r: 15.5, fill: 'url(#bead-' + node.domain + ')' }));
       g.appendChild(svgEl('ellipse', { cx: -4.6, cy: -5.4, rx: 4.4, ry: 2.6, fill: '#fff', opacity: 0.45, transform: 'rotate(-28 -4.6 -5.4)' }));
+      g.appendChild(svgEl('path', { d: 'M 9.6 8.1 A 12.6 12.6 0 0 1 -9.6 8.1', fill: 'none', stroke: 'rgba(255,255,255,0.20)', 'stroke-width': 1.1, 'stroke-linecap': 'round', 'pointer-events': 'none' }));
       g.appendChild(svgEl('text', {
         y: '0.36em',
         style: 'font-family:var(--font-ui);font-size:11px;font-weight:600;text-anchor:middle;fill:rgba(8,10,14,0.72);pointer-events:none'
@@ -440,7 +528,7 @@
       if (anchorAttr === 'end') tx -= 6;
       if (anchorAttr === 'start') tx += 6;
       tx = Math.max(60, Math.min(940, tx));
-      ty = Math.max(18, Math.min(704, ty));
+      ty = Math.max(26, Math.min(700, ty));
       const tag = svgEl('text', { class: 'tag', x: tx.toFixed(1), y: ty.toFixed(1), 'text-anchor': anchorAttr, 'dominant-baseline': 'middle' }, trunc(cur.label, 30));
       svg.appendChild(tag);
     }
@@ -480,7 +568,7 @@
       const hops = E.hopsBetween(origin.domain, id);
       const sel = ui.destDomain === id ? ' selected' : '';
       return '<button type="button" class="dest-btn' + sel + (isOrigin ? ' origin-here' : '') + '" data-dest="' + id + '"' +
-        (isOrigin ? ' disabled' : '') + ' style="' + domainStyle(id) + '" title="' + esc(d.keeper + ' — ' + (hops === 1 ? 'direct pathway' : 'route of ' + hops + ' hops')) + '">' +
+        (isOrigin ? ' disabled' : '') + ' aria-pressed="' + (ui.destDomain === id ? 'true' : 'false') + '" style="' + domainStyle(id) + '" title="' + esc(d.keeper + ' — ' + (hops === 1 ? 'direct pathway' : 'route of ' + hops + ' hops')) + '">' +
         '<span class="d-glyph">' + d.glyph + '</span>' +
         '<span class="d-name">' + esc(d.latin) + '</span>' +
         '<span class="d-hops">' + (isOrigin ? 'origin' : (hops === 1 ? 'direct' : hops + ' hops')) + '</span></button>';
@@ -491,7 +579,7 @@
       const hops = E.hopsBetween(origin.domain, ui.destDomain);
       if (hops === 1) {
         const pair = E.pairFor(origin.domain, ui.destDomain);
-        routeHtml = '<div class="route-preview">Direct pathway · <b>' + esc(DOMS[pair.a].latin) + ' ↔ ' + esc(DOMS[pair.b].latin) + '</b>. Ten isomorphisms await your property.</div>';
+        routeHtml = '<div class="route-preview">Direct pathway · <b>' + esc(DOMS[pair.a].latin) + ' ↔ ' + esc(DOMS[pair.b].latin) + '</b>. Fifteen isomorphisms await your property.</div>';
       } else {
         const route = E.routeDomains(origin.domain, ui.destDomain) || [];
         const mids = route.slice(1, -1).map((d) => '<b>' + esc(DOMS[d].latin) + '</b>').join(' → ');
@@ -505,19 +593,19 @@
 
     $('#desk-idle').innerHTML =
       '<div class="origin-card" style="' + domainStyle(origin.domain) + '">' +
-        '<div class="origin-tag"><span class="mini-glyph">' + od.glyph + '</span>Origin bead · ' + esc(od.latin) + '</div>' +
+        '<div class="origin-tag"><span class="step">I</span><span class="mini-glyph">' + od.glyph + '</span>Origin bead · ' + esc(od.latin) + '</div>' +
         '<div class="origin-title">' + esc(origin.label) + '</div>' +
         '<div class="origin-sub">' + esc(od.keeper) + '</div>' +
         '<p class="origin-text">' + esc(origin.text) + '</p>' +
       '</div>' +
-      '<div class="field-label"><span>Destination discipline</span><span class="hint">choose a crossing</span></div>' +
+      '<div class="field-label"><span><span class="step">II</span>Destination discipline</span><span class="hint">choose a crossing</span></div>' +
       '<div class="dest-grid">' + destBtns + '</div>' +
       routeHtml +
-      '<div class="field-label"><span>Structural property</span><button type="button" class="mini" data-act="shuffle">↻ another suggestion</button></div>' +
+      '<div class="field-label"><span><span class="step">III</span>Structural property</span><button type="button" class="mini" data-act="shuffle">↻ another suggestion</button></div>' +
       '<input id="prop-input" type="text" maxlength="140" autocomplete="off" spellcheck="false" value="' + esc(ui.property) + '" placeholder="Name the form that carries across — not the likeness, the structure…">' +
       '<div class="chips">' + chips + '</div>' +
       '<p class="field-hint" id="prop-hint"></p>' +
-      '<button type="button" class="btn-transform" id="btn-transform" data-act="transform">Perform the Transformation</button>';
+      '<button type="button" class="btn-transform" id="btn-transform" data-act="transform">Perform the Transformation <span class="bt-arrow" aria-hidden="true">→</span></button>';
 
     const inp = $('#prop-input');
     inp.addEventListener('input', (e) => { ui.property = e.target.value; updatePropUI(); });
@@ -541,7 +629,7 @@
     if (hint) {
       if (len === 0) hint.textContent = 'At least ten characters — name the structure, not the resemblance.';
       else if (len < 10) hint.textContent = len + ' / 10 characters';
-      else hint.textContent = 'The engine will search ten isomorphisms for a home.';
+      else hint.textContent = 'The engine will search fifteen isomorphisms for a home.';
       hint.classList.toggle('warn', len > 0 && len < 10);
     }
   }
@@ -639,7 +727,8 @@
         '<span class="cand-radio"></span>' +
         '<span class="cand-main"><span class="cand-title">' + esc(c.iso.title) + '</span>' +
         '<span class="cand-sub">' + esc(s.short) + ' → ' + esc(t.short) + '</span></span>' +
-        '<span class="cand-conf">' + Math.round(c.iso.confidence * 100) + '%</span></button>';
+        '<span class="cand-conf">' + Math.round(c.iso.confidence * 100) + '%</span>' +
+        '<span class="cand-bar"><i style="width:' + Math.round(c.iso.confidence * 100) + '%"></i></span></button>';
     }).join('');
 
     let hopList = '';
@@ -666,6 +755,7 @@
         '</dl>' +
       '</div>' +
       '<div class="dest-preview" style="' + domainStyle(res.destDomain) + '">' +
+        '<span class="dp-mark" aria-hidden="true">' + DOMS[res.destDomain].glyph + '</span>' +
         '<div class="dp-k">The bead to be added' + (res.hops.length > 1 ? ' · after ' + res.hops.length + ' crossings' : '') + '</div>' +
         '<div class="dest-name">' + esc(res.destLabel) + '</div>' +
         '<p class="dest-text">' + esc(res.destText) + '</p>' +
@@ -709,7 +799,7 @@
     const body = $('#pipeline-body');
     body.innerHTML = hop.pipeline.steps.map((s, i) => {
       const tipText = 'IN — ' + s.input + '\nOUT — ' + s.output;
-      return '<article class="stage-card" title="' + esc(tipText) + '">' +
+      return '<article class="stage-card" data-roman="' + ROMAN[i] + '" title="' + esc(tipText) + '">' +
         '<div class="sc-head"><span class="sc-name">' + ROMAN[i] + ' · ' + s.stage + '</span><span class="sc-conf">' + s.confidence.toFixed(2) + '</span></div>' +
         '<div class="sc-rule' + (i === 2 ? ' ital' : '') + '">' + esc(s.rule) + '</div>' +
         '<div class="sc-thread">' + esc(s.thread) + '</div>' +
@@ -917,6 +1007,7 @@
     renderStats();
     renderDomains();
     renderThread();
+    renderLadder();
     renderInspector();
     renderDesk();
     renderBoard();
@@ -967,10 +1058,11 @@
         '<p class="intro-lede">' + (mode === 'first'
           ? 'You are a student of Castalia. A bead is a concept; a move is a transformation that carries a structure across a boundary into another discipline. Choose an <em>opening motif</em> — the first bead of your Game.'
           : 'Choose an opening motif for the new Game. Your current thread will be set aside.') + '</p>' +
+        '<div class="intro-steps"><span><i>I</i>Choose a bead</span><span><i>II</i>Name the structure</span><span><i>III</i>Cross the boundary</span></div>' +
         '<div class="intro-label"><span>Choose an opening motif</span><button type="button" class="mini" data-act="redeal">↻ deal another three</button></div>' +
         '<div class="motif-grid">' + motifs.map((c, i) => {
           const d = DOMS[c.domain];
-          return '<button type="button" class="motif-card' + (ui.introSel === i ? ' sel' : '') + '" data-act="pick-motif" data-i="' + i + '" style="' + domainStyle(c.domain) + '">' +
+          return '<button type="button" class="motif-card' + (ui.introSel === i ? ' sel' : '') + '" data-act="pick-motif" data-i="' + i + '"' + (i === 0 ? ' data-autofocus' : '') + ' style="' + domainStyle(c.domain) + '">' +
             '<span class="motif-dom"><span class="m-glyph">' + d.glyph + '</span>' + esc(d.latin) + ' · ' + esc(d.name) + '</span>' +
             '<span class="motif-name">' + esc(c.label) + '</span>' +
             '<span class="motif-text">' + esc(c.text) + '</span></button>';
@@ -1027,7 +1119,8 @@
         const a = DOMS[p.a], b = DOMS[p.b];
         return '<button type="button" class="codex-pair' + (ui.codexPair === p.slug && !ui.codexQuery ? ' sel' : '') + '" data-pair="' + p.slug + '">' +
           '<span class="cp-glyphs"><span style="color:' + a.color + '">' + a.glyph + '</span><span style="color:' + b.color + '">' + b.glyph + '</span></span>' +
-          esc(a.latin) + ' ↔ ' + esc(b.latin) + '</button>';
+          '<span class="cp-name">' + esc(a.latin) + ' ↔ ' + esc(b.latin) + '</span>' +
+          '<span class="cp-count">' + p.isos.length + '</span></button>';
       }).join('')
     ).join('');
   }
@@ -1067,7 +1160,7 @@
         }
       }
       content.innerHTML =
-        '<div class="search-hits-note">' + hits.length + ' of 190 isomorphisms match “' + esc(ui.codexQuery.trim()) + '”</div>' +
+        '<div class="search-hits-note">' + hits.length + ' of 285 isomorphisms match “' + esc(ui.codexQuery.trim()) + '”</div>' +
         (hits.length
           ? hits.slice(0, 80).map((h) => isoCardHTML(h.p, h.iso)).join('')
           : '<div class="codex-empty">Nothing in the Codex answers to that word. Try “return”, “symmetry”, “memory”, “limit”, “code”.</div>');
@@ -1080,7 +1173,7 @@
         '<div class="ch-title"><span class="g" style="color:' + a.color + '">' + a.glyph + '</span>' + esc(a.latin) +
         ' <span style="color:var(--faint);font-weight:400">↔</span> ' +
         '<span class="g" style="color:' + b.color + '">' + b.glyph + '</span>' + esc(b.latin) + '</div>' +
-        '<div class="ch-sub">' + (pair.group === 'coda' ? 'A Coda pathway' : 'An original Castalian pathway') + ' · ten isomorphisms</div>' +
+        '<div class="ch-sub">' + (pair.group === 'coda' ? 'A Coda pathway' : 'An original Castalian pathway') + ' · fifteen isomorphisms</div>' +
       '</div>' +
       pair.isos.map((iso) => isoCardHTML(pair, iso)).join('');
   }
@@ -1116,7 +1209,7 @@
     const avg = state.moves.length ? state.totalScore / state.moves.length : 0;
     const visited = new Set(state.nodes.map((n) => n.domain)).size;
     $('#seal-body').innerHTML =
-      '<div class="intro-kicker">Ludus Sollemnis</div>' +
+      '<div class="intro-kicker">Ludus Sollemnis · The Knecht Protocol</div>' +
       '<h3 class="seal-title" id="seal-title">Seal the Game</h3>' +
       '<p class="seal-sub">The thread so far — ' + state.moves.length + ' move' + (state.moves.length === 1 ? '' : 's') + ', ' + state.nodes.length + ' beads, ' + visited + ' of 9 disciplines visited.</p>' +
       '<div class="seal-stats">' +
@@ -1127,7 +1220,7 @@
       '</div>' +
       '<p class="seal-q">How does this Game return to life?</p>' +
       '<p class="seal-note">Knecht’s warning: a Game sealed from the world is only Castalia. Name one thing this play has changed in how you see or act outside it.</p>' +
-      '<textarea id="seal-input" rows="3" maxlength="400" placeholder="One sentence is enough."></textarea>' +
+      '<textarea id="seal-input" rows="3" maxlength="400" placeholder="One sentence is enough." data-autofocus></textarea>' +
       '<div id="seal-verdict"></div>' +
       '<div class="commit-row" style="margin-top:14px">' +
         '<button type="button" class="btn-commit" data-act="seal-now">Seal the Game</button>' +
@@ -1288,11 +1381,34 @@
       });
     });
     document.addEventListener('keydown', (e) => {
+      const openModals = $$('.modal.open');
+      if (e.key === 'Tab' && openModals.length) {
+        const open = openModals[openModals.length - 1];
+        const f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', open)
+          .filter((el) => !el.disabled && el.offsetParent !== null);
+        if (f.length) {
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !open.contains(document.activeElement))) {
+            e.preventDefault(); last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault(); first.focus();
+          }
+        }
+        return;
+      }
       if (e.key === 'Escape') {
-        $$('.modal.open').forEach((m) => {
+        openModals.forEach((m) => {
           if (m.id !== 'modal-intro' || state) closeModal(m.id);
         });
         clearInspector();
+        return;
+      }
+      // keyboard shortcuts (ignored while typing)
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      const typing = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+      if (!typing && !openModals.length && state) {
+        if (e.key === '/') { e.preventDefault(); openCodex(); }
+        else if (e.key === '?') { e.preventDefault(); openModal('modal-help'); }
       }
     });
 
