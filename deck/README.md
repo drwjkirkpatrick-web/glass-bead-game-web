@@ -2,7 +2,7 @@
 
 Every transformation in the Glass Bead Game as a playing card: **285 PNG cards**, one per isomorphism, in **19 theme folders** (15 cards each), plus 19 **theme sheets** (5 × 3 contact sheets with the theme header).
 
-Rendered from `cards.html` with headless Chromium (2× pixel density, 12 px black margin around each card).
+Rendered from `cards.html` with headless Chromium at **4× pixel density — 1450 × 1992 px** — with a 12 px black margin around each card.
 
 | | File |
 |---|---|
