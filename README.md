@@ -86,6 +86,7 @@ The whole game wears the **LCARS** idiom (Star Trek TNG, after Michael Okuda): a
 - **Card anatomy:** LCARS top bar (theme + discipline glyphs + card number), a confidence meter, the related **motif icon in the upper left** (26 hand-drawn SVG glyphs — cycle, recursion, mirror, wave, spiral, infinity, tree, network, lattice, balance, hourglass, clock, key, code, pulse, leaf, cube, orbit, scatter, layers, book, eye, dice, arrow, spark, lens — picked by scoring title, side labels and the formal rule), the isomorphism's title, both sides (`A`/`B` with domain, Latin name and definition), the formal rule, confidence, the catalogue id, and an inverted playing-card index in the bottom-right corner. The same icon is watermarked behind the text.
 - **Legend:** nineteen theme chips filter the deck; the search box matches title, rule, definitions, id and theme; **Print** lays the cards out three-up on A4 (colours preserved).
 - Reach it from **Deck** in the game's title bar, or directly at `/cards.html`; deep links like `cards.html#card-cyclic_group__circle_of_fifths` jump to one card.
+- **Offline copies:** the `deck/` folder holds every card as a PNG (2×, `725×996` / `730×1003`): `deck/NN-slug/CC-isomorphism_id.png`, plus one 5 × 3 theme sheet per pathway in `deck/sheets/` — see [`deck/README.md`](deck/README.md) for the theme table.
 
 ---
 
@@ -156,6 +157,7 @@ js/cards.js                The Deck — themes, motif icons, card markup, filter
 tests/engine.test.cjs      node:test suite
 tools/extract_catalog.py   regenerates js/catalog.js from ../glass-bead-game-v26
 docs/screenshot.png        README image
+deck/                      all 285 card PNGs (19 theme folders) + 19 theme sheets + README
 vercel.json                static deploy config
 ```
 
