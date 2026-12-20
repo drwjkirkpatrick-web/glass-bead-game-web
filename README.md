@@ -5,7 +5,7 @@ A playable browser edition of Hermann Hesse's Glass Bead Game, built in the spir
 > “The Glass Bead Game is thus a mode of playing with the total contents and values of our culture.”
 > — Hermann Hesse
 
-**Live:** _deployed on Vercel — link added below_
+**Live:** https://glass-bead-game-web.vercel.app
 
 No build step, no backend, no API keys. One static site — HTML, CSS, and vanilla JavaScript.
 
