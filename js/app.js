@@ -27,6 +27,59 @@
 
   const RING1 = 58, RING2 = 100, RING_CAP = 6;
 
+  // ── LCARS 2027 palettes — the 16 sets in css/lcars-2027.css ──────────────
+  const PALETTES = [
+    ['luminous-blue', 'Luminous Blue'], ['bio-teal', 'Bio Teal'], ['champagne-warm', 'Champagne Warm'],
+    ['dusk-indigo', 'Dusk Indigo'], ['energy-orange', 'Energy Orange'], ['digital-earth', 'Digital Earth'],
+    ['heat-map', 'Heat Map'], ['riso-fluorescent', 'Riso Fluorescent'], ['deep-teal', 'Deep Teal'],
+    ['matcha-clay', 'Matcha Clay'], ['butter-cherry', 'Butter Cherry'], ['olive-botanical', 'Olive Botanical'],
+    ['clay-terracotta', 'Clay Terracotta'], ['mineral-greige', 'Mineral Greige'], ['pop-pink', 'Pop Pink'],
+    ['eclipse-neon', 'Eclipse Neon']
+  ];
+  const PALETTE_KEY = 'gbg.palette';
+  // each discipline takes one LCARS semantic color from the active palette
+  const ROLE_BY_DOMAIN = {
+    musica: 'frame', mathematica: 'primary', historia: 'secondary', natura: 'nav',
+    lingua: 'data', philosophia: 'data-2', technologia: 'frame-2', medicina: 'nav-2', coda: 'data-3'
+  };
+  let paletteId = 'luminous-blue';
+  let palCache = {};
+
+  function cssVar(name) {
+    if (palCache[name] === undefined) {
+      palCache[name] = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+    return palCache[name];
+  }
+  function domColor(id) { return cssVar('--lcars-' + (ROLE_BY_DOMAIN[id] || 'data')); }
+  function paletteInit() {
+    let saved = null;
+    try { saved = localStorage.getItem(PALETTE_KEY); } catch (e) { /* private mode */ }
+    if (!saved || !PALETTES.some((p) => p[0] === saved)) saved = 'luminous-blue';
+    paletteId = saved;
+    document.documentElement.setAttribute('data-lcars-palette', paletteId);
+    palCache = {};
+  }
+  function paintThemeLabel() {
+    const idx = Math.max(0, PALETTES.findIndex((p) => p[0] === paletteId));
+    const nameEl = $('#theme-name');
+    if (nameEl) nameEl.textContent = PALETTES[idx][1];
+    const btn = $('#btn-theme');
+    if (btn) btn.title = '2027 palette ' + (idx + 1) + ' / ' + PALETTES.length + ' — ' + PALETTES[idx][1] + ' · click or press T to cycle';
+  }
+  function applyPalette(id, rerender) {
+    paletteId = id;
+    document.documentElement.setAttribute('data-lcars-palette', id);
+    try { localStorage.setItem(PALETTE_KEY, id); } catch (e) { /* ignore */ }
+    palCache = {};
+    paintThemeLabel();
+    if (rerender && state) refresh();
+  }
+  function cyclePalette() {
+    const i = Math.max(0, PALETTES.findIndex((p) => p[0] === paletteId));
+    applyPalette(PALETTES[(i + 1) % PALETTES.length][0], true);
+  }
+
   // Curated opening motifs per discipline (labels exist in the catalog)
   const SEED_LABELS = {
     musica: ['Circle of fifths', "Bach's Canon per tonos", 'Overtone series', 'Voice-leading space', 'Twelve-tone serialism', 'Counterpoint'],
@@ -124,8 +177,8 @@
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
   }
   function domainStyle(id) {
-    const c = DOMS[id].color;
-    return '--dc:' + c + ';--dc-line:' + hexA(c, 0.4) + ';--dc-soft:' + hexA(c, 0.1);
+    const c = domColor(id);
+    return '--dc:' + c + ';--dc-line:' + hexA(c, 0.55) + ';--dc-soft:' + hexA(c, 0.16);
   }
   function trunc(s, n) {
     s = String(s || '');
@@ -183,7 +236,10 @@
       rad = RING2; angleDeg = -90 + k2 * (360 / Math.max(n2, 1));
     }
     const a = angleDeg * Math.PI / 180;
-    return { x: A.x + Math.cos(a) * rad, y: A.y + Math.sin(a) * rad };
+    // keep every bead (with its 25u bracket ring) inside the 1000×720 board
+    const x = Math.max(30, Math.min(970, A.x + Math.cos(a) * rad));
+    const y = Math.max(30, Math.min(690, A.y + Math.sin(a) * rad));
+    return { x, y };
   }
   function nodePos(node) {
     const list = state.nodes.filter((n) => n.domain === node.domain);
@@ -337,93 +393,56 @@
   }
 
   // ────────────────────────────── rendering: board ──────────────────────────────
-  function buildDefs(svg) {
-    const defs = svgEl('defs');
-    DOMAIN_IDS.forEach((id) => {
-      const c = DOMS[id].color;
-      const g = svgEl('radialGradient', { id: 'bead-' + id, cx: '34%', cy: '30%', r: '80%' });
-      g.appendChild(svgEl('stop', { offset: '0', 'stop-color': '#ffffff', 'stop-opacity': '0.88' }));
-      g.appendChild(svgEl('stop', { offset: '0.26', 'stop-color': c }));
-      g.appendChild(svgEl('stop', { offset: '0.74', 'stop-color': c }));
-      g.appendChild(svgEl('stop', { offset: '1', 'stop-color': '#07090e' }));
-      defs.appendChild(g);
-
-      const au = svgEl('radialGradient', { id: 'aura-' + id, cx: '50%', cy: '50%', r: '50%' });
-      au.appendChild(svgEl('stop', { offset: '0', 'stop-color': c, 'stop-opacity': '0.17' }));
-      au.appendChild(svgEl('stop', { offset: '0.55', 'stop-color': c, 'stop-opacity': '0.05' }));
-      au.appendChild(svgEl('stop', { offset: '1', 'stop-color': c, 'stop-opacity': '0' }));
-      defs.appendChild(au);
-    });
-    svg.appendChild(defs);
-    return defs;
-  }
+  const BRACKET_D = 'M -25 -15 L -25 -25 L -15 -25 M 15 -25 L 25 -25 L 25 -15 M 25 15 L 25 25 L 15 25 M -15 25 L -25 25 L -25 15';
 
   function renderBoard() {
     if (!state) return;
     const svg = $('#board');
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    const defs = buildDefs(svg);
 
-    // star field
-    const rnd = rng(20261219);
-    const stars = svgEl('g', { 'pointer-events': 'none' });
-    for (let i = 0; i < 120; i++) {
-      const x = rnd() * 1000, y = rnd() * 720, r = 0.35 + rnd() * 0.85;
-      stars.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(2), fill: '#dfe6f2', 'fill-opacity': (0.05 + rnd() * 0.26).toFixed(2) }));
-    }
-    svg.appendChild(stars);
+    const FRAME = cssVar('--lcars-frame');
+    const DATA = cssVar('--lcars-data');
+    const FLASH = cssVar('--lcars-flash');
 
-    // soft auras beneath each station
-    const auras = svgEl('g', { 'pointer-events': 'none' });
+    // LCARS scanner grid
+    const grid = svgEl('g', { stroke: DATA, 'stroke-opacity': 0.13, 'stroke-width': 1, 'pointer-events': 'none' });
+    for (let x = 100; x < 1000; x += 100) grid.appendChild(svgEl('line', { x1: x, y1: 0, x2: x, y2: 720 }));
+    for (let y = 90; y < 720; y += 90) grid.appendChild(svgEl('line', { x1: 0, y1: y, x2: 1000, y2: y }));
+    svg.appendChild(grid);
+
+    // reticle: station ellipse, inner ring, crosshair, spokes
+    const ret = svgEl('g', { fill: 'none', 'pointer-events': 'none' });
+    ret.appendChild(svgEl('ellipse', { cx: CX, cy: CY, rx: RX, ry: RY, stroke: DATA, 'stroke-opacity': 0.55, 'stroke-width': 1.5, 'stroke-dasharray': '12 6' }));
+    ret.appendChild(svgEl('ellipse', { cx: CX, cy: CY, rx: RX * 0.62, ry: RY * 0.62, stroke: DATA, 'stroke-opacity': 0.2, 'stroke-width': 1 }));
+    ret.appendChild(svgEl('line', { x1: 30, y1: CY, x2: 970, y2: CY, stroke: DATA, 'stroke-opacity': 0.25, 'stroke-width': 1 }));
+    ret.appendChild(svgEl('line', { x1: CX, y1: 16, x2: CX, y2: 704, stroke: DATA, 'stroke-opacity': 0.25, 'stroke-width': 1 }));
     DOMAIN_IDS.forEach((id) => {
       const A = ANCHORS[id];
-      auras.appendChild(svgEl('circle', { cx: A.x.toFixed(1), cy: A.y.toFixed(1), r: 122, fill: 'url(#aura-' + id + ')' }));
+      ret.appendChild(svgEl('line', { x1: CX, y1: CY, x2: A.x.toFixed(1), y2: A.y.toFixed(1), stroke: DATA, 'stroke-opacity': 0.18, 'stroke-width': 1 }));
     });
-    svg.appendChild(auras);
+    svg.appendChild(ret);
 
-    // wheel geometry
-    const wheel = svgEl('g', { fill: 'none' });
-    wheel.appendChild(svgEl('ellipse', { cx: CX, cy: CY, rx: RX, ry: RY, stroke: 'rgba(214,190,138,0.13)', 'stroke-width': 1, 'stroke-dasharray': '2 8' }));
-    wheel.appendChild(svgEl('ellipse', { cx: CX, cy: CY, rx: RX * 0.66, ry: RY * 0.66, stroke: 'rgba(214,190,138,0.06)', 'stroke-width': 1 }));
-    wheel.appendChild(svgEl('ellipse', { cx: CX, cy: CY, rx: RX * 0.33, ry: RY * 0.33, stroke: 'rgba(214,190,138,0.05)', 'stroke-width': 1 }));
-    DOMAIN_IDS.forEach((id) => {
-      const A = ANCHORS[id];
-      wheel.appendChild(svgEl('line', { x1: CX, y1: CY, x2: A.x.toFixed(1), y2: A.y.toFixed(1), stroke: 'rgba(214,190,138,0.07)', 'stroke-width': 1 }));
-    });
-    // centre rosette — a nine-pointed star within two rings
-    const ros = svgEl('g', { transform: 'translate(' + CX + ',' + CY + ')' });
-    ros.appendChild(svgEl('circle', { r: 27, fill: 'none', stroke: 'rgba(214,190,138,0.16)', 'stroke-width': 1 }));
-    ros.appendChild(svgEl('circle', { r: 9, fill: 'none', stroke: 'rgba(214,190,138,0.10)', 'stroke-width': 1 }));
-    let starD = '';
-    for (let i = 0; i < 18; i++) {
-      const rad = i % 2 === 0 ? 24 : 10;
-      const a = (-90 + i * 20) * Math.PI / 180;
-      starD += (i === 0 ? 'M ' : ' L ') + (Math.cos(a) * rad).toFixed(1) + ' ' + (Math.sin(a) * rad).toFixed(1);
-    }
-    starD += ' Z';
-    ros.appendChild(svgEl('path', { d: starD, fill: 'none', stroke: 'rgba(214,190,138,0.22)', 'stroke-width': 0.9 }));
-    ros.appendChild(svgEl('circle', { r: 2.6, fill: 'rgba(201,164,92,0.6)' }));
-    svg.appendChild(wheel);
-    svg.appendChild(ros);
+    // centre reticle
+    const ctr = svgEl('g', { transform: 'translate(' + CX + ',' + CY + ')', fill: 'none', stroke: FRAME, 'stroke-width': 1.5, 'pointer-events': 'none' });
+    ctr.appendChild(svgEl('rect', { x: -14, y: -14, width: 28, height: 28 }));
+    ctr.appendChild(svgEl('line', { x1: -22, y1: 0, x2: -6, y2: 0 }));
+    ctr.appendChild(svgEl('line', { x1: 6, y1: 0, x2: 22, y2: 0 }));
+    ctr.appendChild(svgEl('line', { x1: 0, y1: -22, x2: 0, y2: -6 }));
+    ctr.appendChild(svgEl('line', { x1: 0, y1: 6, x2: 0, y2: 22 }));
+    svg.appendChild(ctr);
 
-    // edges
+    // edges — flat LCARS lines with numbered markers
     const edgesLayer = svgEl('g');
     state.moves.forEach((m, i) => {
       const fromN = nodeById(m.fromNode), toN = nodeById(m.toNode);
       if (!fromN || !toN) return;
       const p1 = nodePos(fromN), p2 = nodePos(toN);
-      const c = curveD(p1, p2);
-      const grad = svgEl('linearGradient', { id: 'eg-' + m.id, gradientUnits: 'userSpaceOnUse', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y });
-      grad.appendChild(svgEl('stop', { offset: '0', 'stop-color': DOMS[m.fromDomain].color, 'stop-opacity': '0.9' }));
-      grad.appendChild(svgEl('stop', { offset: '1', 'stop-color': DOMS[m.toDomain].color, 'stop-opacity': '0.9' }));
-      defs.appendChild(grad);
-
       const g = svgEl('g', { class: 'edge-group' + (ui.selEdge === m.id ? ' sel' : ''), 'data-move': m.id });
-      g.appendChild(svgEl('path', { class: 'edge-hit', d: c.d }));
-      g.appendChild(svgEl('path', { class: 'edge', d: c.d, stroke: 'url(#eg-' + m.id + ')' }));
-      g.appendChild(svgEl('path', { class: 'edge-flow', d: c.d }));
-      const badge = svgEl('g', { transform: 'translate(' + c.bx.toFixed(1) + ',' + c.by.toFixed(1) + ')' });
-      badge.appendChild(svgEl('circle', { class: 'badge-disc', r: 8.5 }));
+      g.appendChild(svgEl('line', { class: 'edge-hit', x1: p1.x.toFixed(1), y1: p1.y.toFixed(1), x2: p2.x.toFixed(1), y2: p2.y.toFixed(1) }));
+      g.appendChild(svgEl('line', { class: 'edge', x1: p1.x.toFixed(1), y1: p1.y.toFixed(1), x2: p2.x.toFixed(1), y2: p2.y.toFixed(1) }));
+      const bx = (p1.x + p2.x) / 2, by = (p1.y + p2.y) / 2;
+      const badge = svgEl('g', { transform: 'translate(' + bx.toFixed(1) + ',' + by.toFixed(1) + ')' });
+      badge.appendChild(svgEl('circle', { class: 'badge-disc', r: 9 }));
       badge.appendChild(svgEl('text', { class: 'badge-text' }, String(i + 1)));
       g.appendChild(badge);
 
@@ -439,28 +458,28 @@
     });
     svg.appendChild(edgesLayer);
 
-    // ghost arc (result preview)
     const cur = currentNode();
+
+    // ghost route (result preview) — a dashed straight line
     if (cur && ui.phase === 'result' && ui.result) {
       const p1 = nodePos(cur);
       const gp = ghostPos(ui.result.destDomain);
-      const c = curveD(p1, gp);
-      svg.appendChild(svgEl('path', {
-        d: c.d, fill: 'none', stroke: 'rgba(233,205,138,0.6)', 'stroke-width': 1.4,
-        'stroke-dasharray': '3 6', 'pointer-events': 'none'
+      svg.appendChild(svgEl('line', {
+        x1: p1.x.toFixed(1), y1: p1.y.toFixed(1), x2: gp.x.toFixed(1), y2: gp.y.toFixed(1),
+        stroke: FLASH, 'stroke-width': 1.6, 'stroke-dasharray': '5 5', 'pointer-events': 'none'
       }));
     }
 
-    // anchors
+    // anchors — flat LCARS discs with black glyph + designation
     DOMAIN_IDS.forEach((id) => {
-      const d = DOMS[id], A = ANCHORS[id];
+      const d = DOMS[id], A = ANCHORS[id], col = domColor(id);
       const cls = 'anchor' + (ui.focusDomain === id ? ' focus' : '') +
         (ui.phase === 'idle' && ui.destDomain === id ? ' target' : '');
       const g = svgEl('g', { class: cls, transform: 'translate(' + A.x.toFixed(1) + ',' + A.y.toFixed(1) + ')' });
-      g.appendChild(svgEl('circle', { class: 'anchor-target', r: 38, stroke: d.color }));
-      g.appendChild(svgEl('circle', { class: 'anchor-disc', r: 30, stroke: hexA(d.color, 0.42) }));
-      g.appendChild(svgEl('text', { class: 'anchor-glyph', y: '3', fill: d.color }, d.glyph));
-      g.appendChild(svgEl('text', { class: 'anchor-name', y: '17', fill: d.color }, d.latin.toUpperCase()));
+      g.appendChild(svgEl('circle', { class: 'anchor-target', r: 39, stroke: col }));
+      g.appendChild(svgEl('circle', { class: 'anchor-disc', r: 30, fill: col }));
+      g.appendChild(svgEl('text', { class: 'anchor-glyph', y: '4' }, d.glyph));
+      g.appendChild(svgEl('text', { class: 'anchor-name', y: '18' }, d.latin.toUpperCase()));
       g.addEventListener('mouseenter', (evt) => {
         showTip('<span class="tip-k">' + esc(d.keeper) + '</span><span class="tip-t">' + esc(d.latin) + ' — ' + esc(d.name) + '</span>' +
           '<span class="tip-d">Click to open the Codex at this discipline.</span>', evt);
@@ -471,28 +490,24 @@
       svg.appendChild(g);
     });
 
-    // nodes
+    // beads — flat circles, black glyph, blinking LCARS brackets on the origin
     state.nodes.forEach((node) => {
       const d = DOMS[node.domain];
       const p = nodePos(node);
       const isSel = ui.selNode === node.id;
       const isCur = node.id === state.currentOriginId;
+      const col = domColor(node.domain);
       const g = svgEl('g', {
         class: 'node' + (isSel ? ' sel' : '') + (isCur ? ' current' : ''),
         transform: 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')',
         'data-node': node.id
       });
-      if (isCur) {
-        g.appendChild(svgEl('circle', { r: 24, fill: 'none', stroke: 'rgba(201,164,92,0.16)', 'stroke-width': 1 }));
-        g.appendChild(svgEl('circle', { class: 'ring-origin', r: 23 }));
-      }
+      if (isCur) g.appendChild(svgEl('path', { class: 'ring-origin', d: BRACKET_D }));
       g.appendChild(svgEl('circle', { class: 'ring-sel', r: 21 }));
-      g.appendChild(svgEl('circle', { class: 'bead', r: 15.5, fill: 'url(#bead-' + node.domain + ')' }));
-      g.appendChild(svgEl('ellipse', { cx: -4.6, cy: -5.4, rx: 4.4, ry: 2.6, fill: '#fff', opacity: 0.45, transform: 'rotate(-28 -4.6 -5.4)' }));
-      g.appendChild(svgEl('path', { d: 'M 9.6 8.1 A 12.6 12.6 0 0 1 -9.6 8.1', fill: 'none', stroke: 'rgba(255,255,255,0.20)', 'stroke-width': 1.1, 'stroke-linecap': 'round', 'pointer-events': 'none' }));
+      g.appendChild(svgEl('circle', { class: 'bead', r: 15.5, fill: col }));
       g.appendChild(svgEl('text', {
-        y: '0.36em',
-        style: 'font-family:var(--font-ui);font-size:11px;font-weight:600;text-anchor:middle;fill:rgba(8,10,14,0.72);pointer-events:none'
+        style: 'font-family:var(--lcars-font);font-size:12px;font-weight:700;text-anchor:middle;fill:#000;pointer-events:none',
+        y: '0.36em'
       }, d.glyph));
       g.appendChild(svgEl('circle', { r: 24, fill: 'transparent', 'pointer-events': 'all' }));
 
@@ -512,11 +527,11 @@
       const gp = ghostPos(ui.result.destDomain);
       const gg = svgEl('g', { class: 'ghost', transform: 'translate(' + gp.x.toFixed(1) + ',' + gp.y.toFixed(1) + ')', 'pointer-events': 'none' });
       gg.appendChild(svgEl('circle', { class: 'g-ring', r: 15.5 }));
-      gg.appendChild(svgEl('text', { class: 'g-plus', y: '0.36em' }, '＋'));
+      gg.appendChild(svgEl('text', { class: 'g-plus', y: '0.36em' }, '+'));
       svg.appendChild(gg);
     }
 
-    // label of the current bead (placed radially outward from its anchor)
+    // designation of the current bead (radially outward from its anchor)
     if (cur) {
       const p = nodePos(cur);
       const A = ANCHORS[cur.domain];
@@ -602,7 +617,7 @@
       '<div class="dest-grid">' + destBtns + '</div>' +
       routeHtml +
       '<div class="field-label"><span><span class="step">III</span>Structural property</span><button type="button" class="mini" data-act="shuffle">↻ another suggestion</button></div>' +
-      '<input id="prop-input" type="text" maxlength="140" autocomplete="off" spellcheck="false" value="' + esc(ui.property) + '" placeholder="Name the form that carries across — not the likeness, the structure…">' +
+      '<input id="prop-input" type="text" maxlength="140" autocomplete="off" spellcheck="false" value="' + esc(ui.property) + '" placeholder="Name the structure that carries across…">' +
       '<div class="chips">' + chips + '</div>' +
       '<p class="field-hint" id="prop-hint"></p>' +
       '<button type="button" class="btn-transform" id="btn-transform" data-act="transform">Perform the Transformation <span class="bt-arrow" aria-hidden="true">→</span></button>';
@@ -989,11 +1004,11 @@
     const p1 = nodePos(a), p2 = nodePos(b);
     const c = curveD(p1, p2);
     const g = svgEl('g', { 'pointer-events': 'none' });
-    const dot = svgEl('circle', { r: 8, fill: DOMS[b.domain].color, opacity: 0.95 });
+    const dot = svgEl('circle', { r: 8, fill: domColor(b.domain), opacity: 0.95 });
     dot.appendChild(svgEl('animateMotion', { dur: '0.9s', path: c.d, calcMode: 'spline', keyPoints: '0;1', keyTimes: '0;1', keySplines: '0.3 0.1 0.3 1', fill: 'freeze' }));
     dot.appendChild(svgEl('animate', { attributeName: 'opacity', values: '1;1;0.2', keyTimes: '0;0.85;1', dur: '1s', fill: 'freeze' }));
     g.appendChild(dot);
-    const ring = svgEl('circle', { cx: p2.x.toFixed(1), cy: p2.y.toFixed(1), r: 16, fill: 'none', stroke: DOMS[b.domain].color, 'stroke-width': 1.5, opacity: 0.85 });
+    const ring = svgEl('circle', { cx: p2.x.toFixed(1), cy: p2.y.toFixed(1), r: 16, fill: 'none', stroke: domColor(b.domain), 'stroke-width': 1.5, opacity: 0.85 });
     ring.appendChild(svgEl('animate', { attributeName: 'r', from: '16', to: '48', dur: '0.8s', begin: '0.8s', fill: 'freeze' }));
     ring.appendChild(svgEl('animate', { attributeName: 'opacity', from: '0.85', to: '0', dur: '0.8s', begin: '0.8s', fill: 'freeze' }));
     g.appendChild(ring);
@@ -1118,7 +1133,7 @@
       g[1].map((p) => {
         const a = DOMS[p.a], b = DOMS[p.b];
         return '<button type="button" class="codex-pair' + (ui.codexPair === p.slug && !ui.codexQuery ? ' sel' : '') + '" data-pair="' + p.slug + '">' +
-          '<span class="cp-glyphs"><span style="color:' + a.color + '">' + a.glyph + '</span><span style="color:' + b.color + '">' + b.glyph + '</span></span>' +
+          '<span class="cp-glyphs"><span style="color:' + domColor(a.id) + '">' + a.glyph + '</span><span style="color:' + domColor(b.id) + '">' + b.glyph + '</span></span>' +
           '<span class="cp-name">' + esc(a.latin) + ' ↔ ' + esc(b.latin) + '</span>' +
           '<span class="cp-count">' + p.isos.length + '</span></button>';
       }).join('')
@@ -1139,9 +1154,9 @@
     return '<article class="iso-card">' +
       '<div class="iso-card-head"><h4>' + esc(iso.title) + '</h4><span class="conf-pill">' + iso.confidence.toFixed(2) + '</span></div>' +
       '<div class="iso-sides">' +
-        '<div class="iso-side" style="--dc:' + a.color + '"><span class="side-tag"><span class="sg">' + a.glyph + '</span>' + esc(a.latin) + '</span><p>' + esc(iso.a) + '</p></div>' +
+        '<div class="iso-side" style="--dc:' + domColor(a.id) + '"><span class="side-tag"><span class="sg">' + a.glyph + '</span>' + esc(a.latin) + '</span><p>' + esc(iso.a) + '</p></div>' +
         '<div class="iso-mid">↔</div>' +
-        '<div class="iso-side" style="--dc:' + b.color + '"><span class="side-tag"><span class="sg">' + b.glyph + '</span>' + esc(b.latin) + '</span><p>' + esc(iso.b) + '</p></div>' +
+        '<div class="iso-side" style="--dc:' + domColor(b.id) + '"><span class="side-tag"><span class="sg">' + b.glyph + '</span>' + esc(b.latin) + '</span><p>' + esc(iso.b) + '</p></div>' +
       '</div>' +
       '<p class="iso-rule">' + esc(iso.rule) + '</p>' +
       '<div class="iso-card-foot"><span class="mono">' + esc(iso.id) + '</span>' + trace + '</div>' +
@@ -1170,9 +1185,9 @@
     const a = DOMS[pair.a], b = DOMS[pair.b];
     content.innerHTML =
       '<div class="codex-head">' +
-        '<div class="ch-title"><span class="g" style="color:' + a.color + '">' + a.glyph + '</span>' + esc(a.latin) +
+        '<div class="ch-title"><span class="g" style="color:' + domColor(a.id) + '">' + a.glyph + '</span>' + esc(a.latin) +
         ' <span style="color:var(--faint);font-weight:400">↔</span> ' +
-        '<span class="g" style="color:' + b.color + '">' + b.glyph + '</span>' + esc(b.latin) + '</div>' +
+        '<span class="g" style="color:' + domColor(b.id) + '">' + b.glyph + '</span>' + esc(b.latin) + '</div>' +
         '<div class="ch-sub">' + (pair.group === 'coda' ? 'A Coda pathway' : 'An original Castalian pathway') + ' · fifteen isomorphisms</div>' +
       '</div>' +
       pair.isos.map((iso) => isoCardHTML(pair, iso)).join('');
@@ -1251,6 +1266,7 @@
   // ────────────────────────────── events ──────────────────────────────
   function bindStatic() {
     // header
+    $('#btn-theme').addEventListener('click', () => cyclePalette());
     $('#btn-codex').addEventListener('click', () => openCodex());
     $('#btn-help').addEventListener('click', () => openModal('modal-help'));
     $('#btn-seal').addEventListener('click', openSeal);
@@ -1409,6 +1425,7 @@
       if (!typing && !openModals.length && state) {
         if (e.key === '/') { e.preventDefault(); openCodex(); }
         else if (e.key === '?') { e.preventDefault(); openModal('modal-help'); }
+        else if (e.key === 't' || e.key === 'T') { e.preventDefault(); cyclePalette(); }
       }
     });
 
@@ -1430,6 +1447,8 @@
 
   // ────────────────────────────── boot ──────────────────────────────
   function init() {
+    paletteInit();
+    paintThemeLabel();
     bindStatic();
     if (load()) {
       ui = freshUi();

@@ -1,4 +1,2 @@
-/* Self-hosted variable fonts (SIL Open Font License): Cormorant Garamond, Inter */
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url('fonts/cormorant-garamond-var.woff2') format('woff2');}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url('fonts/cormorant-garamond-italic-var.woff2') format('woff2');}
-@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/inter-var.woff2') format('woff2');}
+/* Self-hosted variable font (SIL Open Font License): Antonio — LCARS condensed */
+@font-face{font-family:'Antonio';font-style:normal;font-weight:100 700;font-display:swap;src:url('fonts/antonio-var.woff2') format('woff2');}

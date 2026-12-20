@@ -1,56 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lcars-palette="luminous-blue">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Glass Bead Game · Castalia</title>
-  <meta name="description" content="A playable Glass Bead Game: nineteen transformers, one hundred and ninety isomorphisms, six stages of refraction. Built in the spirit of Hermann Hesse's Das Glasperlenspiel.">
-  <meta name="theme-color" content="#06080c">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='15' fill='%23c9a45c'/%3E%3Ccircle cx='15' cy='14' r='4' fill='%23f6e7bd' opacity='.7'/%3E%3C/svg%3E">
+  <meta name="description" content="A playable Glass Bead Game: nineteen transformers, two hundred and eighty-five isomorphisms, six stages of refraction — in an LCARS 2027 interface.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='17' fill='%23629AE8'/%3E%3Ctext x='20' y='27' font-family='Arial Narrow,Arial' font-size='20' font-weight='700' text-anchor='middle' fill='%23000'%3EG%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="css/lcars-2027.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
-<body>
+<body class="lcars-app">
 <div id="app">
+  <div class="lcars-frame" id="frame">
 
-  <header class="topbar">
-    <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-        <defs>
-          <radialGradient id="bm" cx="34%" cy="30%" r="78%">
-            <stop offset="0" stop-color="#f7e9c2"/>
-            <stop offset="0.42" stop-color="#cfa961"/>
-            <stop offset="1" stop-color="#4a3a1c"/>
-          </radialGradient>
-        </defs>
-        <circle cx="20" cy="20" r="11.5" fill="url(#bm)"/>
-        <ellipse cx="15.6" cy="15.4" rx="3.4" ry="2.1" fill="#fff" opacity="0.5" transform="rotate(-28 15.6 15.4)"/>
-        <circle cx="20" cy="20" r="16.6" fill="none" stroke="rgba(201,164,92,.45)" stroke-width="0.8" stroke-dasharray="1.5 4"/>
-        <circle cx="35" cy="7.5" r="1.1" fill="#e9cd8a"/>
-      </svg>
-      <div class="brand-text">
+    <!-- ─── LCARS elbow (top-left frame) ─── -->
+    <div class="elbow-cell" aria-hidden="true">
+      <div class="lcars-elbow elbow-tl"></div>
+      <div class="elbow-tag">LCARS<br><span>2027</span></div>
+    </div>
+
+    <!-- ─── title bar ─── -->
+    <header class="topbar">
+      <div class="brand">
         <h1>The Glass Bead Game</h1>
         <p>Ludus Sollemnis · Castalia</p>
       </div>
-    </div>
 
-    <div class="topstats" aria-label="Game statistics">
-      <div class="stat"><span class="stat-k">Score</span><span class="stat-v" id="stat-score">0.00</span></div>
-      <div class="stat"><span class="stat-k">Moves</span><span class="stat-v" id="stat-moves">0</span></div>
-      <div class="stat"><span class="stat-k">Rank</span><span class="stat-v stat-rank" id="stat-rank">Novice</span></div>
-    </div>
+      <div class="topstats" aria-label="Game statistics">
+        <div class="stat"><span class="stat-k">Score</span><span class="stat-v" id="stat-score">0.00</span></div>
+        <div class="stat"><span class="stat-k">Moves</span><span class="stat-v" id="stat-moves">0</span></div>
+        <div class="stat"><span class="stat-k">Rank</span><span class="stat-v stat-rank" id="stat-rank">Novice</span></div>
+      </div>
 
-    <div class="top-actions">
-      <button class="btn ghost" id="btn-codex" type="button" title="The Codex of Transformations ( / )">Codex</button>
-      <button class="btn ghost" id="btn-help" type="button" title="How to Play ( ? )">How to Play</button>
-      <button class="btn gold" id="btn-seal" type="button" title="Seal the Game — the Knecht Protocol">Seal the Game</button>
-      <button class="btn ghost" id="btn-new" type="button" title="Begin a new Game">New Game</button>
-    </div>
-    <div class="rank-line" id="rank-line" aria-hidden="true"></div>
-  </header>
+      <div class="top-actions">
+        <button class="btn btn-theme" id="btn-theme" type="button" title="Cycle the 2027 palette ( T )">
+          <span class="bt-k">Theme</span><span id="theme-name">Luminous Blue</span><span class="bt-cycle" aria-hidden="true">⟳</span>
+        </button>
+        <button class="btn" id="btn-codex" type="button" title="The Codex of Transformations ( / )">Codex</button>
+        <button class="btn" id="btn-help" type="button" title="How to Play ( ? )">Guide</button>
+        <button class="btn btn-seal" id="btn-seal" type="button" title="Seal the Game — the Knecht Protocol">Seal</button>
+        <button class="btn" id="btn-new" type="button" title="Begin a new Game">New</button>
+      </div>
+      <div class="rank-line" id="rank-line" aria-hidden="true"></div>
+    </header>
 
-  <main class="workspace" id="workspace">
-
+    <!-- ─── left panel: disciplines, thread, ladder ─── -->
     <aside class="panel left" aria-label="Repertoire and thread">
       <div class="panel-block">
         <h2 class="eyebrow">The Nine Disciplines</h2>
@@ -67,46 +63,57 @@
       </div>
     </aside>
 
-    <section class="stage" id="stage">
-      <div class="board-wrap" id="board-wrap">
-        <svg id="board" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The board of the Glass Bead Game"></svg>
-        <div class="board-hint" id="board-hint">Hover or tap · click to inspect</div>
-        <div class="inspector" id="inspector" hidden></div>
-        <div class="score-pop" id="score-pop" hidden></div>
-        <div class="tip" id="tip" hidden></div>
-      </div>
+    <!-- ─── main area: board + pipeline, move desk ─── -->
+    <div class="right-area">
 
-      <div class="pipeline" id="pipeline" aria-live="polite">
-        <div class="pipeline-head">
-          <div class="pipeline-id">
-            <span class="eyebrow tight">The Six Stages</span>
-            <span class="pipeline-path" id="pipeline-path"></span>
-          </div>
-          <div class="pipeline-meter">
-            <span class="meter-k">Attunement</span>
-            <span class="meter"><i id="attune-bar"></i></span>
-            <span class="meter-v" id="attune-val">—</span>
-            <button id="pipeline-close" class="icon-btn" type="button" aria-label="Close the pipeline">×</button>
-          </div>
+      <section class="stage" id="stage">
+        <div class="panel-strip">
+          <span class="ps-title">The Board</span>
+          <span class="ps-meta">Sector 001 · Nine Disciplines</span>
         </div>
-        <div class="pipeline-tabs" id="pipeline-tabs" hidden></div>
-        <div class="pipeline-body" id="pipeline-body"></div>
-      </div>
-    </section>
+        <div class="board-wrap" id="board-wrap">
+          <svg id="board" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The board of the Glass Bead Game"></svg>
+          <div class="board-hint" id="board-hint">Hover or tap · click to inspect</div>
+          <div class="inspector" id="inspector" hidden></div>
+          <div class="score-pop" id="score-pop" hidden></div>
+          <div class="tip" id="tip" hidden></div>
+        </div>
 
-    <aside class="panel right" aria-label="Move desk">
-      <h2 class="eyebrow">The Move Desk</h2>
-      <div class="desk-scroll" id="desk-scroll">
-        <div id="desk-idle" class="desk-block"></div>
-        <div id="desk-result" class="desk-block" hidden></div>
-      </div>
-      <div class="desk-footer" id="desk-footer" hidden>
-        <button type="button" class="btn-revise" data-act="revise">← Revise</button>
-        <button type="button" class="btn-commit" data-act="commit">Commit the Bead <span class="bt-arrow" aria-hidden="true">→</span></button>
-      </div>
-    </aside>
+        <div class="pipeline" id="pipeline" aria-live="polite">
+          <div class="pipeline-head">
+            <div class="pipeline-id">
+              <span class="eyebrow tight">The Six Stages</span>
+              <span class="pipeline-path" id="pipeline-path"></span>
+            </div>
+            <div class="pipeline-meter">
+              <span class="meter-k">Attunement</span>
+              <span class="meter"><i id="attune-bar"></i></span>
+              <span class="meter-v" id="attune-val">—</span>
+              <button id="pipeline-close" class="icon-btn" type="button" aria-label="Close the pipeline">×</button>
+            </div>
+          </div>
+          <div class="pipeline-tabs" id="pipeline-tabs" hidden></div>
+          <div class="pipeline-body" id="pipeline-body"></div>
+        </div>
+      </section>
 
-  </main>
+      <aside class="panel right" aria-label="Move desk">
+        <div class="panel-strip">
+          <span class="ps-title">Move Desk</span>
+          <span class="ps-meta">Input</span>
+        </div>
+        <div class="desk-scroll" id="desk-scroll">
+          <div id="desk-idle" class="desk-block"></div>
+          <div id="desk-result" class="desk-block" hidden></div>
+        </div>
+        <div class="desk-footer" id="desk-footer" hidden>
+          <button type="button" class="btn-revise" data-act="revise">← Revise</button>
+          <button type="button" class="btn-commit" data-act="commit">Commit the Bead <span class="bt-arrow" aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
 </div>
 
 <!-- ─────────────── Intro / New Game ─────────────── -->
@@ -169,7 +176,7 @@
         <li>Click any bead to inspect it; <b>Continue the thread from this bead</b> lets you branch from an earlier point.</li>
         <li>Click a line in <b>The Thread</b> to review that move's isomorphism, resonance, and score.</li>
         <li><b>The Codex</b> holds all nineteen pathways and 285 isomorphisms — searchable, and one click puts a pathway on your desk.</li>
-        <li>Your game is saved in this browser. <b>Esc</b> closes a dialog.</li>
+        <li><b>Theme</b> cycles the sixteen LCARS 2027 palettes (or press <b>T</b>). Your game and palette are saved in this browser. <b>Esc</b> closes a dialog.</li>
       </ul>
     </div>
   </div>

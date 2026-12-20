@@ -27,7 +27,7 @@ The board is a wheel of the nine Castalian disciplines:
 | ⚛ **Natura** — Natural Science | ✎ **Lingua** — Language | ◊ **Philosophia** — Philosophy |
 | ⚙ **Technologia** — Technology | ✚ **Medicina** — Medicine | ⌘ **Coda** — Computer Code |
 
-Beads are glass spheres coloured by discipline; threads of light connect them; the whole Game is kept in your browser's local storage.
+Beads are flat LCARS discs coloured by discipline, brackets mark the active bead, and the thread runs as a line between them; the whole Game is kept in your browser's local storage.
 
 ---
 
@@ -36,7 +36,7 @@ Beads are glass spheres coloured by discipline; threads of light connect them; t
 1. **Choose an opening motif** from the three cards Castalia deals you.
 2. **Choose a destination discipline.** Every station is reachable. Where a direct transformer exists, the crossing is one hop; where none does, the Pathway Selector routes the thread through an intermediate discipline (two or three hops, each with its own six stages).
 3. **Name the structural property** — not the likeness, the form. “recursive self-reference returning transformed” carries further than “both are beautiful.” Ten characters minimum.
-4. **Perform the transformation.** The engine ranks the pathway's ten isomorphisms against your words, shows the best three, and opens the six-stage pipeline for the one you choose. Keep revising until the correspondence rings true.
+4. **Perform the transformation.** The engine ranks the pathway's fifteen isomorphisms against your words, shows the best three, and opens the six-stage pipeline for the one you choose. Keep revising until the correspondence rings true.
 5. **Commit the bead.** The resonance sentence is generated for you; edit it if you like. The move is scored, the bead takes its place on the wheel, and the thread continues — or branch from any earlier bead by clicking it.
 
 The **Ladder** at the foot of the left panel shows where you stand and what the next rank requires. The **Codex** holds every pathway and all 285 isomorphisms — searchable; one click sends a pathway to your desk. Shortcuts: `/` opens the Codex, `?` opens the guide, `Esc` closes a dialog.
@@ -64,6 +64,17 @@ Each dimension runs 1–10 and the total is their weighted sum, out of 10. Every
 ### The Knecht warning
 
 Hesse's Joseph Knecht rose to Magister Ludi and then left Castalia, because a Game sealed from life becomes sterile. When you **Seal the Game**, Castalia asks how this play returns to the world. Name a way and the verdict is Knecht's blessing — *the Game returns to life*. Leave it sealed and it is only Castalia: beautiful, untouched by the world.
+
+---
+
+## The interface — LCARS 2027
+
+The whole game wears the **LCARS** idiom (Star Trek TNG, after Michael Okuda): a black field, a rounded elbow at top-left, a title bar with live readouts, flat colour blocks with pill ends, and Antonio capitals throughout.
+
+- **SIXTEEN 2027 PALETTES.** `css/lcars-2027.css` carries sixteen complete interface colour sets — *Luminous Blue, Bio Teal, Champagne Warm, Dusk Indigo, Energy Orange, Digital Earth, Heat Map, Riso Fluorescent, Deep Teal, Matcha Clay, Butter Cherry, Olive Botanical, Clay Terracotta, Mineral Greige, Pop Pink, Eclipse Neon* — picked from the 2027 palette set in the [lcars-web-design](https://github.com/drwjkirkpatrick-web/lcars-web-design) repo.
+- **THE THEME BUTTON.** The **THEME** pill in the title bar (or the **T** key) cycles all sixteen palettes live. The board, the nine discipline colours, the pipeline, the Codex and the modals all shift together; your pick is remembered in local storage alongside the game.
+- Each discipline takes one LCARS semantic colour (`frame`, `primary`, `secondary`, `nav`, `data`…) so the Move Desk's destination grid, the board anchors and the thread badges always agree.
+- Font: **Antonio** (variable, self-hosted, SIL OFL) — the standard LCARS face.
 
 ---
 
@@ -121,8 +132,10 @@ Covers catalog integrity (19 × 15), unique ids, reachability of all domain pair
 
 ```
 index.html                 one page — header, board, move desk, modals
-css/app.css                obsidian / ivory / gold design system
-fonts.css                  self-hosted variable fonts (Cormorant Garamond, Inter)
+css/app.css                LCARS interface — frame, panels, board, pipeline, modals
+css/lcars-2027.css         sixteen 2027 LCARS palettes (semantic colour aliases)
+fonts.css                  @font-face for Antonio (self-hosted)
+fonts/antonio-var.woff2    Antonio variable font (OFL)
 js/catalog.js              generated: 9 domains, 19 pathways, 285 isomorphisms
 js/engine.js               matching · 6-stage pipeline · pathways · scoring · ranks
 js/app.js                  SVG board, move desk, pipeline drawer, codex, intro, seal
@@ -166,7 +179,8 @@ Or import the repository at [vercel.com/new](https://vercel.com/new) — no fram
 
 - Transformations, isomorphism library, pipeline model and scoring dimensions are ported from **[glass-bead-game-v26](https://github.com/drwjkirkpatrick-web/glass-bead-game-v26)** (MIT): 19 transformers, 6-stage `PARSE → TAG → MAP → PROJECT → COMPOSE → VERIFY` pipeline, Pathway Selector, and the four aesthetic dimensions.
 - Board, interactions, Move Desk, pipeline drawer, Codex, intro and Seal are new for this browser edition.
-- Fonts: **Cormorant Garamond** and **Inter**, self-hosted (SIL Open Font License 1.1).
+- Font: **Antonio**, self-hosted (SIL Open Font License 1.1).
+- Interface idiom and the sixteen 2027 palettes follow **[lcars-web-design](https://github.com/drwjkirkpatrick-web/lcars-web-design)** — the elbow, title bar, pills, block buttons and Okuda grammar are that repo's design language.
 - No network requests are made at runtime.
 
 ## License
