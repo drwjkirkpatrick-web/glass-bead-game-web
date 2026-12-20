@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Glass Bead Game · Castalia</title>
+  <meta name="description" content="A playable Glass Bead Game: nineteen transformers, one hundred and ninety isomorphisms, six stages of refraction. Built in the spirit of Hermann Hesse's Das Glasperlenspiel.">
+  <meta name="theme-color" content="#06080c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='15' fill='%23c9a45c'/%3E%3Ccircle cx='15' cy='14' r='4' fill='%23f6e7bd' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <radialGradient id="bm" cx="34%" cy="30%" r="78%">
+            <stop offset="0" stop-color="#f7e9c2"/>
+            <stop offset="0.42" stop-color="#cfa961"/>
+            <stop offset="1" stop-color="#4a3a1c"/>
+          </radialGradient>
+        </defs>
+        <circle cx="20" cy="20" r="11.5" fill="url(#bm)"/>
+        <ellipse cx="15.6" cy="15.4" rx="3.4" ry="2.1" fill="#fff" opacity="0.5" transform="rotate(-28 15.6 15.4)"/>
+        <circle cx="20" cy="20" r="16.6" fill="none" stroke="rgba(201,164,92,.45)" stroke-width="0.8" stroke-dasharray="1.5 4"/>
+        <circle cx="35" cy="7.5" r="1.1" fill="#e9cd8a"/>
+      </svg>
+      <div class="brand-text">
+        <h1>The Glass Bead Game</h1>
+        <p>Ludus Sollemnis · Castalia</p>
+      </div>
+    </div>
+
+    <div class="topstats" aria-label="Game statistics">
+      <div class="stat"><span class="stat-k">Score</span><span class="stat-v" id="stat-score">0.00</span></div>
+      <div class="stat"><span class="stat-k">Moves</span><span class="stat-v" id="stat-moves">0</span></div>
+      <div class="stat"><span class="stat-k">Rank</span><span class="stat-v stat-rank" id="stat-rank">Novice</span></div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost" id="btn-codex" type="button">Codex</button>
+      <button class="btn ghost" id="btn-help" type="button">How to Play</button>
+      <button class="btn gold" id="btn-seal" type="button">Seal the Game</button>
+      <button class="btn ghost" id="btn-new" type="button">New Game</button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+
+    <aside class="panel left" aria-label="Repertoire and thread">
+      <div class="panel-block">
+        <h2 class="eyebrow">The Nine Disciplines</h2>
+        <ul class="domain-list" id="domain-list"></ul>
+      </div>
+      <div class="panel-block thread-block">
+        <h2 class="eyebrow">The Thread</h2>
+        <ol class="thread-list" id="thread-list"></ol>
+        <div class="thread-empty" id="thread-empty">No moves yet. Choose a destination, name the structure that carries across, and perform the transformation.</div>
+      </div>
+    </aside>
+
+    <section class="stage" id="stage">
+      <div class="board-wrap" id="board-wrap">
+        <svg id="board" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The board of the Glass Bead Game"></svg>
+        <div class="board-hint" id="board-hint">Hover a bead · click to inspect</div>
+        <div class="inspector" id="inspector" hidden></div>
+        <div class="score-pop" id="score-pop" hidden></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+
+      <div class="pipeline" id="pipeline" aria-live="polite">
+        <div class="pipeline-head">
+          <div class="pipeline-id">
+            <span class="eyebrow tight">The Six Stages</span>
+            <span class="pipeline-path" id="pipeline-path"></span>
+          </div>
+          <div class="pipeline-meter">
+            <span class="meter-k">Attunement</span>
+            <span class="meter"><i id="attune-bar"></i></span>
+            <span class="meter-v" id="attune-val">—</span>
+            <button id="pipeline-close" class="icon-btn" type="button" aria-label="Close the pipeline">×</button>
+          </div>
+        </div>
+        <div class="pipeline-tabs" id="pipeline-tabs" hidden></div>
+        <div class="pipeline-body" id="pipeline-body"></div>
+      </div>
+    </section>
+
+    <aside class="panel right" aria-label="Move desk">
+      <h2 class="eyebrow">The Move Desk</h2>
+      <div class="desk-scroll" id="desk-scroll">
+        <div id="desk-idle" class="desk-block"></div>
+        <div id="desk-result" class="desk-block" hidden></div>
+      </div>
+      <div class="desk-footer" id="desk-footer" hidden>
+        <button type="button" class="btn-revise" data-act="revise">Revise</button>
+        <button type="button" class="btn-commit" data-act="commit">Commit the Bead</button>
+      </div>
+    </aside>
+
+  </main>
+</div>
+
+<!-- ─────────────── Intro / New Game ─────────────── -->
+<div class="modal" id="modal-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <div class="modal-card narrow">
+    <div class="modal-body" id="intro-body"></div>
+  </div>
+</div>
+
+<!-- ─────────────── How to Play ─────────────── -->
+<div class="modal" id="modal-help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="modal-card">
+    <button class="modal-x" data-close="modal-help" type="button" aria-label="Close">×</button>
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-title" id="help-title">How to Play</h3>
+        <p class="modal-sub">A mode of playing with the total contents of a culture</p>
+      </div>
+    </div>
+    <div class="modal-body help-body">
+      <h3>You are a student of Castalia</h3>
+      <p>The Glass Bead Game is a mode of playing with the total contents of a culture. In this edition every move is a <b>transformation</b>: you take a concept from one discipline, name the structural property you wish to carry across, and follow it through a formal correspondence into another discipline. The bead you place is the concept that arrives on the other side.</p>
+
+      <h3>The move, in four steps</h3>
+      <ol>
+        <li><b>Choose a destination discipline.</b> The bead you start from is your origin. Nine stations stand on the wheel; if no transformer joins two disciplines directly, the Pathway Selector routes the thread through an intermediate one.</li>
+        <li><b>Name the structural property.</b> Not the likeness — the form. “recursive self-reference returning transformed” will carry further than “both are beautiful.” Ten characters minimum.</li>
+        <li><b>Perform the transformation.</b> The engine searches the pathway's ten isomorphisms, ranks them against your words, and opens the six stages. Choose the correspondence that rings truest — or revise.</li>
+        <li><b>Commit the bead.</b> Add your resonance sentence — one line, why the light passes through — and the move is scored.</li>
+      </ol>
+
+      <h3>The six stages</h3>
+      <p>Every transformation — all nineteen pathways, one hundred and ninety isomorphisms — walks the same formal arc, each stage carrying a thread of human language as the carrier of intent:</p>
+      <div class="help-stages"><span>I · PARSE</span><span>II · TAG</span><span>III · MAP</span><span>IV · PROJECT</span><span>V · COMPOSE</span><span>VI · VERIFY</span></div>
+      <p>Stage confidences combine geometrically into the move's <b>attunement</b>. Below 0.70 the correspondence is tenuous — sharpen the property, or choose another thread.</p>
+
+      <h3>Scoring</h3>
+      <table class="help-table">
+        <tr><td>Elegance</td><td>30%</td><td>The reach of the crossing and the confidence of the correspondence.</td></tr>
+        <tr><td>Fertility</td><td>25%</td><td>How many new moves the bead opens: the pathways of its discipline, a first visit, a bead not yet on the board.</td></tr>
+        <tr><td>Surprise</td><td>25%</td><td>Distance travelled — each domain boundary crossed adds to it.</td></tr>
+        <tr><td>Recursion</td><td>20%</td><td>Self-reference: a property that folds back on itself, a resonance that returns, a discipline revisited.</td></tr>
+      </table>
+      <p>Each dimension runs from 1 to 10; the move's total is their weighted sum, out of 10.</p>
+
+      <h3>The Castalian ladder</h3>
+      <ul>
+        <li><b>Novice</b> — the first bead is in your hand.</li>
+        <li><b>Adept</b> — three moves with an average of 6.5.</li>
+        <li><b>Scholar</b> — eight moves with an average of 7.0.</li>
+        <li><b>Magister Ludi</b> — fifteen moves with an average of 7.5.</li>
+      </ul>
+
+      <h3>The Knecht warning</h3>
+      <p>Hesse's Joseph Knecht rose to Magister Ludi and then left Castalia, because a Game sealed from life becomes sterile. When you <b>Seal the Game</b> you will be asked how this play returns to the world. Answer well, and the Game returns to life; leave it sealed, and it is only Castalia.</p>
+      <p class="help-quote">“The Glass Bead Game is thus a mode of playing with the total contents and values of our culture.”<br>— Hermann Hesse, <i>Das Glasperlenspiel</i></p>
+
+      <h3>Small things</h3>
+      <ul>
+        <li>Click any bead to inspect it; <b>Continue the thread from this bead</b> lets you branch from an earlier point.</li>
+        <li>Click a line in <b>The Thread</b> to review that move's isomorphism, resonance, and score.</li>
+        <li><b>The Codex</b> holds all nineteen pathways and 190 isomorphisms — searchable, and one click puts a pathway on your desk.</li>
+        <li>Your game is saved in this browser. <b>Esc</b> closes a dialog.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── Codex ─────────────── -->
+<div class="modal" id="modal-codex" role="dialog" aria-modal="true" aria-labelledby="codex-title">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-title" id="codex-title">The Codex of Transformations</h3>
+        <p class="modal-sub">Nineteen pathways · one hundred and ninety isomorphisms</p>
+      </div>
+      <button class="modal-x" data-close="modal-codex" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="codex">
+      <aside class="codex-side" id="codex-side" aria-label="Pathways"></aside>
+      <div class="codex-main">
+        <div class="codex-tools">
+          <input id="codex-search" type="search" placeholder="Search all 190 isomorphisms — recursion, symmetry, memory, limit…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="codex-content" id="codex-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── Seal ─────────────── -->
+<div class="modal" id="modal-seal" role="dialog" aria-modal="true" aria-labelledby="seal-title">
+  <div class="modal-card narrowish">
+    <button class="modal-x" data-close="modal-seal" type="button" aria-label="Close">×</button>
+    <div class="modal-body" id="seal-body"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+<script src="js/catalog.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

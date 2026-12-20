@@ -1,0 +1,14 @@
+{
+  "name": "glass-bead-game-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A playable Glass Bead Game in the browser — 19 pathways, 190 isomorphisms, six stages of refraction.",
+  "scripts": {
+    "test": "node --test tests/engine.test.cjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

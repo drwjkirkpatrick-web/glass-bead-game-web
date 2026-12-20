@@ -1,0 +1,172 @@
+# The Glass Bead Game · Castalia
+
+A playable browser edition of Hermann Hesse's Glass Bead Game, built in the spirit of *Das Glasperlenspiel* (1943).
+
+> “The Glass Bead Game is thus a mode of playing with the total contents and values of our culture.”
+> — Hermann Hesse
+
+**Live:** _deployed on Vercel — link added below_
+
+No build step, no backend, no API keys. One static site — HTML, CSS, and vanilla JavaScript.
+
+![The Glass Bead Game — a move in progress](docs/screenshot.png)
+
+---
+
+## What this is
+
+It is a synthesis engine disguised as a board game.
+
+You begin with an **opening motif** — one concept from one discipline. Every move is a **transformation**: choose a destination discipline, name the structural property that carries across, and the engine finds the formal correspondence (an isomorphism) that carries it there, opening the six stages as it goes. The concept that arrives on the far side becomes the next glass bead on the board.
+
+The board is a wheel of the nine Castalian disciplines:
+
+| | | |
+|---|---|---|
+| ♪ **Musica** — Music | ∑ **Mathematica** — Mathematics | ⌛ **Historia** — History |
+| ⚛ **Natura** — Natural Science | ✎ **Lingua** — Language | ◊ **Philosophia** — Philosophy |
+| ⚙ **Technologia** — Technology | ✚ **Medicina** — Medicine | ⌘ **Coda** — Computer Code |
+
+Beads are glass spheres coloured by discipline; threads of light connect them; the whole Game is kept in your browser's local storage.
+
+---
+
+## Playing
+
+1. **Choose an opening motif** from the three cards Castalia deals you.
+2. **Choose a destination discipline.** Every station is reachable. Where a direct transformer exists, the crossing is one hop; where none does, the Pathway Selector routes the thread through an intermediate discipline (two or three hops, each with its own six stages).
+3. **Name the structural property** — not the likeness, the form. “recursive self-reference returning transformed” carries further than “both are beautiful.” Ten characters minimum.
+4. **Perform the transformation.** The engine ranks the pathway's ten isomorphisms against your words, shows the best three, and opens the six-stage pipeline for the one you choose. Keep revising until the correspondence rings true.
+5. **Commit the bead.** The resonance sentence is generated for you; edit it if you like. The move is scored, the bead takes its place on the wheel, and the thread continues — or branch from any earlier bead by clicking it.
+
+### Scoring (per move, 1–10)
+
+| Dimension | Weight | What moves it |
+|---|---|---|
+| **Elegance** | 30% | The reach of the crossing and the confidence of the correspondence |
+| **Fertility** | 25% | How many new moves the bead opens: pathways from its discipline, a first visit, a new bead |
+| **Surprise** | 25% | Distance travelled — one point per two domain boundaries crossed, plus novelty |
+| **Recursion** | 20% | Self-reference: a property that folds back on itself, a resonance that returns, a discipline revisited |
+
+Each dimension runs 1–10 and the total is their weighted sum, out of 10. Every score is explained in the pop-up card after the move.
+
+### The Castalian ladder
+
+| Rank | Requirement |
+|---|---|
+| **Novice** | the first bead is in your hand |
+| **Adept** | 3 moves, average 6.5 |
+| **Scholar** | 8 moves, average 7.0 |
+| **Magister Ludi** | 15 moves, average 7.5 |
+
+### The Knecht warning
+
+Hesse's Joseph Knecht rose to Magister Ludi and then left Castalia, because a Game sealed from life becomes sterile. When you **Seal the Game**, Castalia asks how this play returns to the world. Name a way and the verdict is Knecht's blessing — *the Game returns to life*. Leave it sealed and it is only Castalia: beautiful, untouched by the world.
+
+---
+
+## The transformations
+
+**All 19 domain-pair transformers and all 190 isomorphisms** from [glass-bead-game-v26](https://github.com/drwjkirkpatrick-web/glass-bead-game-v26) live here client-side, extracted into `js/catalog.js` by `tools/extract_catalog.py`.
+
+**The Eleven — original Castalian pathways**
+`math ↔ music` · `math ↔ philosophy` · `music ↔ language` · `history ↔ philosophy` · `nature ↔ math` · `philosophy ↔ language` · `nature ↔ music` · `technology ↔ math` · `medicine ↔ nature` · `history ↔ music` · `philosophy ↔ music`
+
+**The Coda Eight — code joined to every discipline**
+`code ↔ math` · `code ↔ music` · `code ↔ language` · `code ↔ philosophy` · `code ↔ technology` · `code ↔ nature` · `code ↔ history` · `code ↔ medicine`
+
+Each pathway carries ten isomorphisms, and each isomorphism carries both sides' definitions plus the formal rule that relates them:
+
+> **Cyclic group ↔ Circle of fifths** — `Z₁₂ ≅ (interval class 7) under transposition; the generator g=7 generates the full group since gcd(7,12)=1`
+
+### The six stages
+
+Every transformation — direct or multi-hop — walks the same formal arc:
+
+```
+I  PARSE    Decompose the origin into structural primitives
+II TAG      Label each primitive with its formal type
+III MAP     Map primitives to the target domain via the isomorphism
+IV PROJECT  Place mapped elements in target parameter space
+V  COMPOSE  Assemble projected elements into coherent structure
+VI VERIFY   Check structural fidelity via inverse transformation
+```
+
+Each stage shows its confidence, formal rule, human-language thread and input/output representations. Stage confidences combine geometrically into the move's **attunement**; multi-hop moves stack a pipeline per hop, viewable as tabs. The whole catalogue is searchable in the **Codex**, and any pathway touching your current bead can be sent straight to the Move Desk.
+
+### Engine (`js/engine.js`)
+
+Dependency-free, deterministic, and tested:
+
+- keyword-scored isomorphism matching — origin concept words ×2, property words ×3, +5 when the origin concept appears verbatim (ported from the Python transformers), with light stemming;
+- six-stage pipeline generation with per-stage confidence multipliers and language threads;
+- resonance sentence generation;
+- pathway selection — BFS over the domain graph, every shortest route executed and scored, best wins;
+- forced-isomorphism selection that stays on the matching route;
+- move scoring, rank progression, and the deterministic helpers behind the board.
+
+### Tests
+
+```bash
+npm test          # node --test tests/engine.test.cjs — 18 tests
+```
+
+Covers catalog integrity (19 × 10), reachability of all domain pairs, matching, pipeline structure and geometric confidence, reversibility, multi-hop routes, forced candidates, scoring bounds, rank thresholds, and a clean transformation for every one of the 19 pathways.
+
+---
+
+## Files
+
+```
+index.html                 one page — header, board, move desk, modals
+css/app.css                obsidian / ivory / gold design system
+fonts.css                  self-hosted variable fonts (Cormorant Garamond, Inter)
+js/catalog.js              generated: 9 domains, 19 pathways, 190 isomorphisms
+js/engine.js               matching · 6-stage pipeline · pathways · scoring · ranks
+js/app.js                  SVG board, move desk, pipeline drawer, codex, intro, seal
+tests/engine.test.cjs      node:test suite
+tools/extract_catalog.py   regenerates js/catalog.js from ../glass-bead-game-v26
+docs/screenshot.png        README image
+vercel.json                static deploy config
+```
+
+---
+
+## Development
+
+```bash
+# serve locally
+python3 -m http.server 8080     # → http://localhost:8080
+
+# run the engine tests
+npm test
+
+# regenerate the catalog (expects a sibling checkout of glass-bead-game-v26)
+python3 tools/extract_catalog.py
+```
+
+Everything is static; there is no bundler. Edit and refresh.
+
+---
+
+## Deploy to Vercel
+
+```bash
+vercel          # preview
+vercel --prod   # production
+```
+
+Or import the repository at [vercel.com/new](https://vercel.com/new) — no framework, no build command, no environment variables. `vercel.json` enables clean URLs and long-lived caching for the fonts.
+
+---
+
+## Provenance
+
+- Transformations, isomorphism library, pipeline model and scoring dimensions are ported from **[glass-bead-game-v26](https://github.com/drwjkirkpatrick-web/glass-bead-game-v26)** (MIT): 19 transformers, 6-stage `PARSE → TAG → MAP → PROJECT → COMPOSE → VERIFY` pipeline, Pathway Selector, and the four aesthetic dimensions.
+- Board, interactions, Move Desk, pipeline drawer, Codex, intro and Seal are new for this browser edition.
+- Fonts: **Cormorant Garamond** and **Inter**, self-hosted (SIL Open Font License 1.1).
+- No network requests are made at runtime.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
